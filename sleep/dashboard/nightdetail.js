@@ -5,30 +5,28 @@
 // index.html calls NightDetail.mount(root, nightsJson, apneaJson) once, then .redraw() when shown or resized.
 (function () {
   const STYLE = `
-.nd{--card:#FFFFFF;--line:#D9DCE1;--grid:#EEF0F3;--ink:#111418;--ink2:#3D4350;--muted:#5A6170;--accent:#2459C6;
-  --deep:#F5D04A;--core:#3C69D9;--rem:#8FC3F2;--awake:#EC8546;--bed:#C9CED6;
-  --ca:#7C4DDB;--oa:#D13B52;--h:#E08A1E;--ua:#6B7486;--ar:#2E9C8A;
-  --spo2:#2C7BC9;--pulse:#D9468F;--press:#3E8E5C;--leak:#C98A0E;--flim:#7C4DDB;--snore:#6B7486;
+.nd{--card:#FFFFFF;--line:#E1DCD3;--grid:#F3EEE6;--ink:#1C1B1A;--ink2:#4A4741;--muted:#6E6A64;--accent:#2459C6;
+  --deep:#F5D04A;--core:#3C69D9;--rem:#8FC3F2;--awake:#EC8546;--bed:#D8D1C5;
+  --ca:#7C4DDB;--oa:#D13B52;--h:#E08A1E;--ua:#78746D;--ar:#2E9C8A;
+  --spo2:#2C7BC9;--pulse:#D9468F;--press:#3E8E5C;--leak:#C98A0E;--flim:#7C4DDB;--snore:#78746D;
   --t-blue:#E8F0FD;--t-green:#E6F4EC;--t-amber:#FBF1DC;--t-pink:#FBE8F1;--t-violet:#EFEAFB;--t-red:#FBE6E9;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:14px}
-.nd .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;min-width:0}
+  --mono:Inter,system-ui,sans-serif;
+  font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.nd .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;min-width:0}
 .nd h1{font-size:24px;margin:2px 0 0;font-weight:600}
 .nd h2{font-size:15px;margin:0;font-weight:600}
 .nd .sub{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted)}
 .nd .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .nd .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.nd .navbtn{width:40px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
+.nd .navbtn{width:40px;min-height:40px;border:1px solid var(--line);border-radius:9999px;background:#fff;color:var(--ink);font-size:16px;cursor:pointer}
 .nd .navbtn:disabled{opacity:.35;cursor:default}
-.nd select{min-height:40px;border:1px solid #B4BAC4;border-radius:4px;padding:0 10px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
-.nd .mini{border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);min-height:32px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.nd select{min-height:40px;border:1px solid #CCC6BC;border-radius:9999px;padding:0 10px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.nd .mini{border:1px solid var(--line);border-radius:9999px;background:#fff;color:var(--ink);min-height:32px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .nd .mini:hover{border-color:var(--ink)}
 .nd button:focus-visible,.nd select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.nd .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.nd .tile{border-radius:4px;padding:12px 14px;border:1px solid var(--line);min-width:0}
+.nd .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px 12px}.nd .tile{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}.nd .tile .v{order:-1;width:118px;height:118px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:1px solid var(--line2,#E1DCD3);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:25px;font-weight:400;line-height:1.1;white-space:nowrap;margin:0 0 10px;padding:0 6px}
 .nd .tile .l{font-size:12px;font-weight:600;color:var(--ink2)}
-.nd .tile .v{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.2;margin-top:4px}
-.nd .tile .v small{font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+.nd .tile .v small{font-family:Inter,system-ui,sans-serif;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px}
 .nd .tile .d{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
 .nd .up{color:var(--oa)} .nd .down{color:var(--press)}
 .nd .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px}
@@ -159,7 +157,7 @@
       if (n.o2) t.push(['--t-red', 'SpO₂ low', n.o2.spo2Min + '%', '', `avg ${n.o2.spo2Avg}% · ${n.o2.below90Min} min < 90%`],
         ['--t-pink', 'Pulse', n.o2.hrAvg, 'bpm', `${n.o2.hrMin}–${n.o2.hrMax} · ODI4 ${n.o2.odi4}`]);
       if (n.sleep) t.push(['--t-blue', 'Asleep', hm((n.sleep.deep || 0) + (n.sleep.rem || 0) + (n.sleep.core || 0)), '', `deep ${Math.round(n.sleep.deep || 0)}m · REM ${Math.round(n.sleep.rem || 0)}m`]);
-      $('nd-tiles').innerHTML = t.map(([bg, l, v, u, d]) => `<div class="tile" style="background:var(${bg})"><div class="l">${l}</div><div class="v">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
+      $('nd-tiles').innerHTML = t.map(([bg, l, v, u, d]) => `<div class="tile"><div class="l">${l}</div><div class="v" style="background:var(${bg})">${v}<small>${u}</small></div><div class="d">${d}</div></div>`).join('');
 
       // AHI donut
       const parts = [['oa', dl.oai], ['ca', dl.cai], ['h', dl.hi], ['ua', dl.uai]].filter(p => p[1] != null);
@@ -235,7 +233,7 @@
       rows.forEach(r => {
         const g = el('g', {}, svg), gp = el('g', { 'clip-path': 'url(#nd-cp)' }, svg);
         el('line', { x1: L, x2: W - R, y1: y + r.h, y2: y + r.h, stroke: css('--line') }, g);
-        el('text', { x: 0, y: y + 13, style: `font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:12px;font-weight:600;fill:${css('--ink2')}` }, g).textContent = r.l;
+        el('text', { x: 0, y: y + 13, style: `font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:600;fill:${css('--ink2')}` }, g).textContent = r.l;
         if (r.k === 'sleep') {
           const rh = (r.h - 6) / 4;
           ['Awake', 'REM', 'Core', 'Deep'].forEach((s, i) => el('text', { x: L - 6, y: y + 3 + rh * i + rh / 2 + 3, 'text-anchor': 'end' }, g).textContent = s);

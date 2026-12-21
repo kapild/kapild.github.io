@@ -6,27 +6,25 @@
 // index.html calls SleepHabits.mount(root, nightsJson, apneaJson) once, then .redraw() when shown or resized.
 (function () {
   const STYLE = `
-.hb{--card:#FFFFFF;--line:#D9DCE1;--grid:#EEF0F3;--ink:#111418;--ink2:#3D4350;--muted:#5A6170;--accent:#2459C6;
+.hb{--card:#FFFFFF;--line:#E1DCD3;--grid:#F3EEE6;--ink:#1C1B1A;--ink2:#4A4741;--muted:#6E6A64;--accent:#2459C6;
   --sleep:#3C69D9;--bed:#3F33A8;--wake:#E08A1E;--good:#2E8B57;--bad:#C2410C;--goal:#E6F4EC;--debt:#C2410C;--debtbg:#FBE6DC;
-  --wakewin:#EC8546;--after:#AFC4F1;--nowake:#D5DCEA;--deep:#D9A90F;--deeptext:#8A6700;--rem:#7DB9EE;--dst:#9AA1AD;
-  --empty:#F4F5F7;--monthline:#111418;--h0:#F3F4F8;--h1:#DCE5F9;--h2:#AFC4F1;--h3:#7097E6;--h4:#3C69D9;--h5:#22408F;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:14px}
-.hb .card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;min-width:0}
+  --wakewin:#EC8546;--after:#AFC4F1;--nowake:#D5DCEA;--deep:#D9A90F;--deeptext:#8A6700;--rem:#7DB9EE;--dst:#A8A5A0;
+  --empty:#F7F3EC;--monthline:#1C1B1A;--h0:#F7F3EC;--h1:#DCE5F9;--h2:#AFC4F1;--h3:#7097E6;--h4:#3C69D9;--h5:#22408F;
+  --mono:Inter,system-ui,sans-serif;
+  font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.hb .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;min-width:0}
 .hb h1{font-size:24px;margin:2px 0 0;font-weight:600}
 .hb h2{font-size:15px;margin:0;font-weight:600}
 .hb .sub{font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted)}
 .hb .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-.hb .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:4px;overflow:hidden}
+.hb .seg{display:inline-flex;flex-wrap:wrap;border:1px solid #4A4741;border-radius:9999px;overflow:hidden}
 .hb .seg button{border:0;min-height:38px;padding:0 13px;font:inherit;font-size:13px;font-weight:600;background:#fff;color:var(--ink);cursor:pointer}
-.hb .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hb .seg button[aria-pressed="true"]{background:#4A4741;color:#fff}
 .hb .seg.sm button{min-height:30px;font-size:12px;padding:0 10px}
 .hb button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hb .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.hb .tile{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.hb .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 12px}.hb .tile{background:none;border:0;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}.hb .tile .v{order:-1;width:118px;height:118px;box-sizing:border-box;border-radius:50%;background:#FFFFFF;border:1px solid var(--line2,#E1DCD3);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:400;line-height:1.1;white-space:nowrap;margin:0 0 10px;padding:0 6px}
 .hb .tile .l{font-size:12px;font-weight:600;color:var(--ink2)}
-.hb .tile .v{font-family:var(--mono);font-size:26px;font-weight:600;line-height:1.2;margin-top:4px}
-.hb .tile .d{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px}
+.hb .tile .d{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px;max-width:190px}
 .hb .up{color:var(--good)} .hb .dn{color:var(--bad)}
 .hb .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:860px){.hb .two{grid-template-columns:1fr}}
@@ -50,7 +48,7 @@
 .hb .ckey{display:inline-flex;align-items:center;gap:4px}
 .hb .ckey i{display:inline-block;width:14px;height:14px;border-radius:2px}
 .hb .note{font-size:12.5px;line-height:1.5;color:var(--muted);margin:8px 0 0;max-width:80ch}
-.hb-tip{position:fixed;pointer-events:none;background:#fff;color:#111418;border:1px solid #111418;border-radius:4px;padding:6px 9px;font:12px/1.45 'IBM Plex Mono',monospace;display:none;z-index:30;max-width:260px;box-shadow:4px 4px 0 rgba(17,20,24,.12)}
+.hb-tip{position:fixed;pointer-events:none;background:#fff;color:#1C1B1A;border:1px solid #4A4741;border-radius:12px;padding:6px 9px;font:12px/1.45 Inter,system-ui,sans-serif;display:none;z-index:30;max-width:260px;box-shadow: 0 8px 24px rgba(28,27,26,.12)}
 .hb [hidden]{display:none!important}`;
 
   const MARKUP = `
@@ -593,7 +591,7 @@
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         const v = grid[r][c], lv = lvl(v);
         const rect = el('rect', { x: L + c * cs, y: T + r * cs, width: cs, height: cs, fill: lv < 0 ? css('--empty') : pal[lv], stroke: '#fff', 'stroke-width': 1.5 }, svg);
-        if (v && cs >= 22) el('text', { x: L + c * cs + cs / 2, y: T + r * cs + cs / 2 + 3.5, 'text-anchor': 'middle', style: `font-size:9.5px;font-weight:600;fill:${lv >= 4 ? '#fff' : '#111418'};pointer-events:none` }, svg).textContent = v;
+        if (v && cs >= 22) el('text', { x: L + c * cs + cs / 2, y: T + r * cs + cs / 2 + 3.5, 'text-anchor': 'middle', style: `font-size:9.5px;font-weight:600;fill:${lv >= 4 ? '#fff' : '#1C1B1A'};pointer-events:none` }, svg).textContent = v;
         const ex = cell[r][c].slice(-3).map(w => `${fmtD(w.n.d)} · ${clock(w.s)} · ${Math.round(w.dur)}m`).join('<br>');
         hover(rect, `${colTip(c)}<br>awake ${DUR[r][2]}<br><b>${v}</b> wake${v === 1 ? '' : 's'}${ex ? '<br><span style="opacity:.7">latest:<br>' + ex + '</span>' : ''}`);
       }

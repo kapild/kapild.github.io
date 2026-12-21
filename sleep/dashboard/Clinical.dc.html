@@ -8,70 +8,73 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F1F2F4}
+body{margin:0;background:#F7F1E8}
 a{color:#2459C6}a:hover{color:#1A3F8F}
 button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offset:2px}
 </style>
 </helmet>
-<div style="box-sizing: border-box; background: #F1F2F4; color: #111418; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 28px 24px 48px">
+<div style="box-sizing: border-box; background: #F7F1E8; color: #1C1B1A; font-family: Inter,system-ui,sans-serif; padding: 28px 24px 48px">
 <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
 
-<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid #111418">
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #E1DCD3">
   <div>
-    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #5A6170">SLEEP REPORT · {{sources}} · {{coverage}}</div>
+    <div style="font-family: Inter,system-ui,sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: #6E6A64">SLEEP REPORT · {{sources}} · {{coverage}}</div>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 6px">
       <h1 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">{{title}}</h1>
       <div style="display: flex; align-items: center; gap: 8px">
-        <label for="period" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A6170">PERIOD</label>
-        <select id="period" value="{{periodVal}}" onChange="{{pickPeriod}}" style="min-height: 40px; border: 1px solid #B4BAC4; border-radius: 4px; padding: 0 10px; font: inherit; font-size: 13px; background: #FFFFFF; color: #111418">
+        <label for="period" style="font-family: Inter,system-ui,sans-serif; font-size: 12px; color: #6E6A64">PERIOD</label>
+        <select id="period" value="{{periodVal}}" onChange="{{pickPeriod}}" style="min-height: 40px; border: 1px solid #CCC6BC; border-radius: 9999px; padding: 0 10px; font: inherit; font-size: 13px; background: #FFFFFF; color: #1C1B1A">
           <sc-for list="{{periods}}" as="p" hint-placeholder-count="6">
             <option value="{{p.v}}">{{p.l}}</option>
           </sc-for>
         </select>
-        <button type="button" aria-label="Earlier period" onClick="{{per.earlier}}" disabled="{{per.earlierDis}}" style="width: 40px; min-height: 40px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; cursor: pointer; opacity: {{per.earlierOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button type="button" aria-label="Later period" onClick="{{per.later}}" disabled="{{per.laterDis}}" style="width: 40px; min-height: 40px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; cursor: pointer; opacity: {{per.laterOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        <button type="button" aria-label="Earlier period" onClick="{{per.earlier}}" disabled="{{per.earlierDis}}" style="width: 40px; min-height: 40px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; cursor: pointer; opacity: {{per.earlierOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <button type="button" aria-label="Later period" onClick="{{per.later}}" disabled="{{per.laterDis}}" style="width: 40px; min-height: 40px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; cursor: pointer; opacity: {{per.laterOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
       </div>
     </div>
   </div>
   <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px">
     <sc-for list="{{flags}}" as="f" hint-placeholder-count="3">
-      <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 4px; padding: 8px 12px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; color: {{f.c}}">{{f.n}}</span>
-        <span style="font-size: 12px; line-height: 1.3; color: #3D4350; max-width: 120px">{{f.l}}</span>
+      <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E1DCD3; border-radius: 16px; padding: 8px 12px">
+        <span style="font-family: Fraunces, Georgia, serif; font-size: 26px; font-weight: 400; color: {{f.c}}">{{f.n}}</span>
+        <span style="font-size: 12px; line-height: 1.3; color: #4A4741; max-width: 120px">{{f.l}}</span>
       </div>
     </sc-for>
-    <button type="button" style="display: flex; align-items: center; gap: 8px; border: 1px solid #111418; border-radius: 4px; min-height: 48px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 600; background: #111418; color: #FFFFFF; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>Import export.xml</button>
+    <button type="button" style="display: flex; align-items: center; gap: 8px; border: 1px solid #4A4741; border-radius: 9999px; min-height: 48px; padding: 0 16px; font: inherit; font-size: 14px; font-weight: 600; background: #4A4741; color: #FFFFFF; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"></path></svg>Import export.xml</button>
   </div>
 </header>
+</sc-if>
 
 <sc-if value="{{notReady}}" hint-placeholder-val="{{ false }}">
-  <div style="background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 4px; padding: 40px 22px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #5A6170">{{loadMsg}}</div>
+  <div style="background: #FFFFFF; border: 1px solid #E1DCD3; border-radius: 16px; padding: 40px 22px; font-family: Inter,system-ui,sans-serif; font-size: 13px; color: #6E6A64">{{loadMsg}}</div>
 </sc-if>
 
 <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 
 <main style="flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 
-  <section style="background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 4px; padding: 20px 22px">
+  <section style="background: #FFFFFF; border: 1px solid #E1DCD3; border-radius: 24px; padding: 24px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
       <div>
         <h2 style="margin: 0; font-size: 16px; font-weight: 600">Nightly timeline</h2>
-        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A6170; margin-top: 2px">{{rangeLabel}}</div>
+        <div style="font-family: Inter,system-ui,sans-serif; font-size: 12px; color: #6E6A64; margin-top: 2px">{{rangeLabel}}</div>
       </div>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
-        <div role="group" aria-label="Window" style="display: flex; border: 1px solid #111418; border-radius: 4px; overflow: hidden">
+        <div role="group" aria-label="Window" style="display: flex; border: 1px solid #4A4741; border-radius: 9999px; overflow: hidden">
           <sc-for list="{{winBtns}}" as="w" hint-placeholder-count="4">
             <button type="button" aria-pressed="{{w.pressed}}" onClick="{{w.pick}}" style="border: 0; min-height: 40px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; background: {{w.bg}}; color: {{w.fg}}; cursor: pointer">{{w.l}}</button>
           </sc-for>
         </div>
-        <button type="button" aria-label="Earlier" onClick="{{nav.earlier}}" disabled="{{nav.earlierDis}}" style="width: 40px; min-height: 40px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; cursor: pointer; opacity: {{nav.earlierOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
-        <button type="button" aria-label="Later" onClick="{{nav.later}}" disabled="{{nav.laterDis}}" style="width: 40px; min-height: 40px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; cursor: pointer; opacity: {{nav.laterOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+        <button type="button" aria-label="Earlier" onClick="{{nav.earlier}}" disabled="{{nav.earlierDis}}" style="width: 40px; min-height: 40px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; cursor: pointer; opacity: {{nav.earlierOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+        <button type="button" aria-label="Later" onClick="{{nav.later}}" disabled="{{nav.laterDis}}" style="width: 40px; min-height: 40px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; cursor: pointer; opacity: {{nav.laterOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
       </div>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: #3D4350; margin: 12px 0 14px">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: #4A4741; margin: 12px 0 14px">
       <sc-for list="{{legend}}" as="l" hint-placeholder-count="5">
         <div style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: {{l.c}}"></span>{{l.l}}</div>
       </sc-for>
@@ -81,7 +84,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
 
         <sc-if value="{{showStrips}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; gap: 8px; height: 20px">
-            <div style="width: 72px; flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: right; line-height: 20px">Efficiency</div>
+            <div style="width: 72px; flex: none; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: right; line-height: 20px">Efficiency</div>
             <div style="flex: 1 1 auto; min-width: 0; display: flex">
               <sc-for list="{{vis}}" as="n" hint-placeholder-count="30">
                 <div title="{{n.effTip}}" style="flex: 1 1 0; min-width: 0; margin: 0 1px; background: {{n.effBg}}"></div>
@@ -89,7 +92,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
             </div>
           </div>
           <div style="display: flex; gap: 8px; height: 14px">
-            <div style="width: 72px; flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: right; line-height: 14px">SpO₂ &lt;89%</div>
+            <div style="width: 72px; flex: none; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: right; line-height: 14px">SpO₂ &lt;89%</div>
             <div style="flex: 1 1 auto; min-width: 0; display: flex">
               <sc-for list="{{vis}}" as="n" hint-placeholder-count="30">
                 <div title="{{n.spoTip}}" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center">
@@ -103,7 +106,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
         <div style="display: flex; gap: 8px; margin-top: 4px">
           <div style="position: relative; width: 72px; height: {{plotH}}px; flex: none">
             <sc-for list="{{hours}}" as="h" hint-placeholder-count="15">
-              <span style="position: absolute; right: 0; top: {{h.top}}%; transform: translateY(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: {{h.fw}}; color: #5A6170; white-space: nowrap">{{h.label}}</span>
+              <span style="position: absolute; right: 0; top: {{h.top}}%; transform: translateY(-50%); font-family: Inter,system-ui,sans-serif; font-size: 11px; font-weight: {{h.fw}}; color: #6E6A64; white-space: nowrap">{{h.label}}</span>
             </sc-for>
           </div>
           <div onMouseLeave="{{clear}}" style="position: relative; flex: 1 1 auto; min-width: 0; height: {{plotH}}px">
@@ -122,53 +125,53 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
               </sc-for>
             </div>
             <sc-if value="{{single}}" hint-placeholder-val="{{ false }}">
-              <div style="position: absolute; top: 0; bottom: 0; left: 54%; right: 0; z-index: 2; background: #FFFFFF; border-left: 1px solid #E4E6EA; padding: 4px 0 0 24px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
+              <div style="position: absolute; top: 0; bottom: 0; left: 54%; right: 0; z-index: 2; background: #FFFFFF; border-left: 1px solid #ECE6DC; padding: 4px 0 0 24px; display: flex; flex-direction: column; gap: 18px; overflow: hidden">
                 <div>
-                  <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170">{{det.sub}}</div>
+                  <div style="font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64">{{det.sub}}</div>
                   <div style="font-size: 22px; font-weight: 600; margin-top: 2px">{{det.date}}</div>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 28px">
-                  <div><div style="font-size: 11px; color: #5A6170">Asleep</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600">{{det.total}}</div></div>
-                  <div><div style="font-size: 11px; color: #5A6170">Efficiency</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600">{{det.eff}}</div></div>
-                  <div><div style="font-size: 11px; color: #5A6170">Wake-ups</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600">{{det.wakeups}}</div></div>
+                  <div><div style="font-size: 11px; color: #6E6A64">Asleep</div><div style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 400">{{det.total}}</div></div>
+                  <div><div style="font-size: 11px; color: #6E6A64">Efficiency</div><div style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 400">{{det.eff}}</div></div>
+                  <div><div style="font-size: 11px; color: #6E6A64">Wake-ups</div><div style="font-family: Fraunces, Georgia, serif; font-size: 30px; font-weight: 400">{{det.wakeups}}</div></div>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+                <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #ECE6DC">
                   <sc-for list="{{det.times}}" as="t" hint-placeholder-count="4">
-                    <div><div style="font-size: 11px; color: #5A6170">{{t.l}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; white-space: nowrap">{{t.v}}</div></div>
+                    <div><div style="font-size: 11px; color: #6E6A64">{{t.l}}</div><div style="font-family: Inter,system-ui,sans-serif; font-size: 14px; font-weight: 600; white-space: nowrap">{{t.v}}</div></div>
                   </sc-for>
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+                <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid #ECE6DC">
                   <sc-for list="{{det.stages}}" as="s" hint-placeholder-count="5">
                     <div style="display: grid; grid-template-columns: 12px 110px minmax(0, 1fr) 64px 40px; align-items: center; gap: 10px; font-size: 13px">
                       <span style="width: 12px; height: 12px; background: {{s.c}}"></span>
                       <span>{{s.name}}</span>
-                      <div style="height: 6px; background: #EEF0F3"><div style="height: 6px; width: {{s.pct}}%; background: {{s.c}}"></div></div>
-                      <span style="font-family: 'IBM Plex Mono', monospace; text-align: right; font-weight: 600">{{s.v}}</span>
-                      <span style="font-family: 'IBM Plex Mono', monospace; text-align: right; color: #5A6170">{{s.pct}}%</span>
+                      <div style="height: 6px; background: #F3EEE6"><div style="height: 6px; width: {{s.pct}}%; background: {{s.c}}"></div></div>
+                      <span style="font-family: Inter,system-ui,sans-serif; text-align: right; font-weight: 600">{{s.v}}</span>
+                      <span style="font-family: Inter,system-ui,sans-serif; text-align: right; color: #6E6A64">{{s.pct}}%</span>
                     </div>
                   </sc-for>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 14px; border-top: 1px solid #ECE6DC">
                   <sc-for list="{{det.vitals}}" as="t" hint-placeholder-count="3">
-                    <div><div style="font-size: 11px; color: #5A6170">{{t.l}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600">{{t.v}}</div></div>
+                    <div><div style="font-size: 11px; color: #6E6A64">{{t.l}}</div><div style="font-family: Inter,system-ui,sans-serif; font-size: 15px; font-weight: 600">{{t.v}}</div></div>
                   </sc-for>
                 </div>
               </div>
             </sc-if>
             <sc-if value="{{tip.show}}" hint-placeholder-val="{{ false }}">
-              <div style="position: absolute; left: {{tip.left}}%; top: {{tip.top}}%; transform: {{tip.tf}}; z-index: 5; pointer-events: none; width: 248px; box-sizing: border-box; background: #FFFFFF; color: #111418; border: 1px solid #111418; border-radius: 4px; padding: 12px 14px; box-shadow: 4px 4px 0 rgba(17,20,24,0.12); font-size: 12px; line-height: 1.45">
-                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600; font-size: 13px">{{tip.date}}</span><span style="font-family: 'IBM Plex Mono', monospace; color: #5A6170">{{tip.eff}}</span></div>
-                <div style="color: #5A6170">{{tip.sub}}</div>
-                <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #E4E6EA">
+              <div style="position: absolute; left: {{tip.left}}%; top: {{tip.top}}%; transform: {{tip.tf}}; z-index: 5; pointer-events: none; width: 248px; box-sizing: border-box; background: #FFFFFF; color: #1C1B1A; border: 1px solid #4A4741; border-radius: 12px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(28,27,26,.12); font-size: 12px; line-height: 1.45">
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 600; font-size: 13px">{{tip.date}}</span><span style="font-family: Inter,system-ui,sans-serif; color: #6E6A64">{{tip.eff}}</span></div>
+                <div style="color: #6E6A64">{{tip.sub}}</div>
+                <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #ECE6DC">
                   <span style="width: 10px; height: 10px; flex: none; background: {{tip.sw}}"></span>
                   <span style="font-weight: 600">{{tip.name}}</span>
-                  <span style="margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-weight: 600">{{tip.len}}</span>
+                  <span style="margin-left: auto; font-family: Inter,system-ui,sans-serif; font-weight: 600">{{tip.len}}</span>
                 </div>
-                <div style="font-family: 'IBM Plex Mono', monospace; color: #3D4350; margin-top: 2px">{{tip.range}}</div>
+                <div style="font-family: Inter,system-ui,sans-serif; color: #4A4741; margin-top: 2px">{{tip.range}}</div>
                 <sc-if value="{{tip.hasNote}}" hint-placeholder-val="{{ false }}">
-                  <div style="color: #3D4350; margin-top: 2px">{{tip.note}}</div>
+                  <div style="color: #4A4741; margin-top: 2px">{{tip.note}}</div>
                 </sc-if>
-                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #E4E6EA; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #3D4350">
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #ECE6DC; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #4A4741">
                   <span>{{tip.asleep}}</span><span>SpO₂↓ {{tip.spo}}</span><span>HR {{tip.hr}}</span>
                 </div>
               </div>
@@ -178,8 +181,8 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
 
         <sc-if value="{{showStrips}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; gap: 8px; height: 56px; margin-top: 6px">
-            <div style="width: 72px; flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170"><span>Awake 60m</span><span>0</span></div>
-            <div style="flex: 1 1 auto; min-width: 0; display: flex; border-bottom: 1px solid #B4BAC4; background: repeating-linear-gradient(180deg, transparent 0px, transparent 27px, #EEF0F3 27px, #EEF0F3 28px)">
+            <div style="width: 72px; flex: none; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64"><span>Awake 60m</span><span>0</span></div>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; border-bottom: 1px solid #CCC6BC; background: repeating-linear-gradient(180deg, transparent 0px, transparent 27px, #F3EEE6 27px, #F3EEE6 28px)">
               <sc-for list="{{vis}}" as="n" hint-placeholder-count="30">
                 <div title="{{n.awTip}}" style="flex: 1 1 0; min-width: 0; position: relative">
                   <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 64%; max-width: {{barMax}}; height: {{n.awH}}%; background: #EC8546"></div>
@@ -192,7 +195,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
             <div style="flex: 1 1 auto; min-width: 0; display: flex; height: 16px">
               <sc-for list="{{xlabels}}" as="x" hint-placeholder-count="30">
                 <div style="flex: 1 1 0; min-width: 0; position: relative">
-                  <span style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; white-space: nowrap">{{x.t}}</span>
+                  <span style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; white-space: nowrap">{{x.t}}</span>
                 </div>
               </sc-for>
             </div>
@@ -203,27 +206,35 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
     </div>
   </section>
 
-  <section style="background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 4px; padding: 20px 22px">
+  <section style="background: #FFFFFF; border: 1px solid #E1DCD3; border-radius: 24px; padding: 24px">
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px">
       <div>
         <h2 style="margin: 0; font-size: 16px; font-weight: 600">Calendar</h2>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A6170">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-family: Inter,system-ui,sans-serif; font-size: 12px; color: #6E6A64">
           <span>{{goalsTxt}}</span>
           <button type="button" title="Goals are set in the Tweaks panel for this mockup" style="border: 0; background: none; padding: 0; min-height: 24px; font: inherit; font-size: 12px; color: #2459C6; text-decoration: underline; cursor: pointer">Edit goals</button>
           <span>· Click a day to open that night</span>
         </div>
       </div>
-      <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}">
-        <div role="group" aria-label="Ring style" style="display: flex; flex-wrap: wrap; border: 1px solid #D9DCE1; border-radius: 4px; overflow: hidden">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+      <sc-if value="{{calAll}}" hint-placeholder-val="{{ true }}">
+        <div role="group" aria-label="Ring style" style="display: flex; flex-wrap: wrap; border: 1px solid #E1DCD3; border-radius: 9999px; overflow: hidden">
           <sc-for list="{{ringBtns}}" as="r" hint-placeholder-count="3">
             <button type="button" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="border: 0; min-height: 40px; padding: 0 12px; font: inherit; font-size: 12.5px; font-weight: 600; background: {{r.bg}}; color: {{r.fg}}; cursor: pointer">{{r.l}}</button>
           </sc-for>
         </div>
       </sc-if>
+      <button type="button" aria-expanded="{{calOpenS}}" aria-controls="cal-body" onClick="{{toggleCal}}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 14px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">
+        <sc-if value="{{calOpen}}" hint-placeholder-val="{{ true }}">Hide<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg></sc-if>
+        <sc-if value="{{calClosed}}" hint-placeholder-val="{{ false }}">Show calendar<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></sc-if>
+      </button>
+      </div>
     </div>
+    <sc-if value="{{calOpen}}" hint-placeholder-val="{{ true }}">
+    <div id="cal-body">
     <div role="group" aria-label="Calendar view" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px">
       <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
-        <button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="border: 1px solid #111418; border-radius: 4px; min-height: 40px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; background: {{t.bg}}; color: {{t.fg}}; cursor: pointer">{{t.l}}</button>
+        <button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="border: 1px solid #4A4741; border-radius: 9999px; min-height: 40px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; background: {{t.bg}}; color: {{t.fg}}; cursor: pointer">{{t.l}}</button>
       </sc-for>
     </div>
 
@@ -233,28 +244,28 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
           <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px">{{m.name}}</div>
           <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px">
             <sc-for list="{{wk}}" as="w" hint-placeholder-count="7">
-              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: center; padding-bottom: 4px">{{w.d}}</div>
+              <div style="font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: center; padding-bottom: 4px">{{w.d}}</div>
             </sc-for>
             <sc-for list="{{m.cells}}" as="c" hint-placeholder-count="35">
               <sc-if value="{{c.blank}}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
               <sc-if value="{{c.isFuture}}" hint-placeholder-val="{{ false }}">
-                <div title="{{c.tip}}" style="height: {{cellH}}px; box-sizing: border-box; border: 1px dashed #B4BAC4; border-radius: 3px; padding: 5px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170">{{c.day}}</div>
+                <div title="{{c.tip}}" style="height: {{cellH}}px; box-sizing: border-box; border: 1px dashed #CCC6BC; border-radius: 3px; padding: 5px 6px; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64">{{c.day}}</div>
               </sc-if>
               <sc-if value="{{c.isDay}}" hint-placeholder-val="{{ true }}">
-                <button type="button" title="{{c.tip}}" aria-label="{{c.aria}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: {{cellH}}px; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 5px 5px 6px; border: {{c.bd}}; border-radius: 3px; background: {{c.bg}}; color: #111418; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; gap: 3px; overflow: hidden">
+                <button type="button" title="{{c.tip}}" aria-label="{{c.aria}}" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: {{cellH}}px; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 5px 5px 6px; border: {{c.bd}}; border-radius: 3px; background: {{c.bg}}; color: #1C1B1A; font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; align-items: stretch; gap: 3px; overflow: hidden">
                   <span style="display: flex; justify-content: space-between; align-items: center">
-                    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #3D4350">{{c.day}}</span>
+                    <span style="font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #4A4741">{{c.day}}</span>
                     <span style="width: 7px; height: 7px; border-radius: 50%; background: {{c.flagC}}"></span>
                   </span>
 
                   <sc-if value="{{isSched}}" hint-placeholder-val="{{ false }}">
                     <span style="display: flex; flex-direction: column; gap: 5px; margin-top: auto">
-                      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; white-space: nowrap">{{c.bedT}}</span>
-                      <span style="position: relative; display: block; height: 6px; background: #EEF0F3; border-radius: 3px">
-                        <span style="position: absolute; top: 0; bottom: 0; left: {{c.wl}}%; width: {{c.ww}}%; background: #C9CED6; border-radius: 3px"></span>
+                      <span style="font-family: Inter,system-ui,sans-serif; font-size: 11px; white-space: nowrap">{{c.bedT}}</span>
+                      <span style="position: relative; display: block; height: 6px; background: #F3EEE6; border-radius: 3px">
+                        <span style="position: absolute; top: 0; bottom: 0; left: {{c.wl}}%; width: {{c.ww}}%; background: #D8D1C5; border-radius: 3px"></span>
                         <span style="position: absolute; top: 0; bottom: 0; left: {{c.sl}}%; width: {{c.sw}}%; background: #3C69D9; border-radius: 3px"></span>
                       </span>
-                      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; white-space: nowrap">{{c.upT}}</span>
+                      <span style="font-family: Inter,system-ui,sans-serif; font-size: 11px; white-space: nowrap">{{c.upT}}</span>
                     </span>
                   </sc-if>
 
@@ -272,7 +283,7 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
                       </sc-if>
                       <sc-if value="{{kindShare}}" hint-placeholder-val="{{ false }}">
                         <svg viewBox="0 0 48 48" aria-hidden="true" style="grid-area: 1 / 1; width: 100%; height: auto; aspect-ratio: 1 / 1">
-                          <circle cx="24" cy="24" r="18" fill="none" stroke="#EEF0F3" stroke-width="7"></circle>
+                          <circle cx="24" cy="24" r="18" fill="none" stroke="#F3EEE6" stroke-width="7"></circle>
                           <circle cx="24" cy="24" r="18" fill="none" stroke="{{c.s0.c}}" stroke-width="7" stroke-dasharray="{{c.s0.da}}" stroke-dashoffset="{{c.s0.off}}" transform="rotate(-90 24 24)"></circle>
                           <circle cx="24" cy="24" r="18" fill="none" stroke="{{c.s1.c}}" stroke-width="7" stroke-dasharray="{{c.s1.da}}" stroke-dashoffset="{{c.s1.off}}" transform="rotate(-90 24 24)"></circle>
                           <circle cx="24" cy="24" r="18" fill="none" stroke="{{c.s2.c}}" stroke-width="7" stroke-dasharray="{{c.s2.da}}" stroke-dashoffset="{{c.s2.off}}" transform="rotate(-90 24 24)"></circle>
@@ -286,34 +297,34 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
                           <circle cx="24" cy="24" r="18" fill="none" stroke="{{c.ringC}}" stroke-width="6" stroke-linecap="round" stroke-dasharray="{{c.ringDa}}" transform="rotate(-90 24 24)"></circle>
                         </svg>
                       </sc-if>
-                      <span style="grid-area: 1 / 1; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: -0.03em; color: #111418">{{c.center}}</span>
+                      <span style="grid-area: 1 / 1; font-family: Inter,system-ui,sans-serif; font-size: 10px; font-weight: 600; letter-spacing: -0.03em; color: #1C1B1A">{{c.center}}</span>
                     </span>
                     <sc-if value="{{kind3}}" hint-placeholder-val="{{ true }}">
-                      <span style="display: flex; justify-content: center; gap: 3px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap">
+                      <span style="display: flex; justify-content: center; gap: 3px; font-family: Inter,system-ui,sans-serif; font-size: 10px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap">
                         <span style="color: #3F33A8">{{c.p1}}</span><span style="color: #8A6700">{{c.p2}}</span><span style="color: #1F6FAE">{{c.p3}}</span>
                       </span>
                     </sc-if>
                     <sc-if value="{{notKind3}}" hint-placeholder-val="{{ false }}">
-                      <span style="text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; white-space: nowrap">{{c.l1}}</span>
+                      <span style="text-align: center; font-family: Inter,system-ui,sans-serif; font-size: 11px; font-weight: 600; white-space: nowrap">{{c.l1}}</span>
                     </sc-if>
-                    <span style="text-align: center; font-size: 10px; color: #5A6170; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.l2}}</span>
+                    <span style="text-align: center; font-size: 10px; color: #6E6A64; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.l2}}</span>
                   </sc-if>
                 </button>
               </sc-if>
             </sc-for>
           </div>
 
-          <div style="display: flex; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+          <div style="display: flex; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #ECE6DC">
             <sc-for list="{{m.minis}}" as="mi" hint-placeholder-count="3">
               <div style="flex: 1 1 0; min-width: 0">
                 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 6px; margin-bottom: 6px">
                   <span style="font-size: 12px; font-weight: 600">{{mi.title}}</span>
-                  <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #5A6170; white-space: nowrap">{{mi.avg}}</span>
+                  <span style="font-family: Inter,system-ui,sans-serif; font-size: 10.5px; color: #6E6A64; white-space: nowrap">{{mi.avg}}</span>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px">
                   <sc-for list="{{mi.cells}}" as="c" hint-placeholder-count="35">
                     <sc-if value="{{c.blank}}" hint-placeholder-val="{{ false }}"><div></div></sc-if>
-                    <sc-if value="{{c.isFuture}}" hint-placeholder-val="{{ false }}"><div title="{{c.tip}}" style="height: 14px; box-sizing: border-box; border-radius: 2px; border: 1px dashed #C9CED6"></div></sc-if>
+                    <sc-if value="{{c.isFuture}}" hint-placeholder-val="{{ false }}"><div title="{{c.tip}}" style="height: 14px; box-sizing: border-box; border-radius: 2px; border: 1px dashed #D8D1C5"></div></sc-if>
                     <sc-if value="{{c.isDay}}" hint-placeholder-val="{{ true }}"><div title="{{c.tip}}" style="height: 14px; border-radius: 2px; background: {{c.bg}}; box-shadow: {{c.ring}}"></div></sc-if>
                   </sc-for>
                 </div>
@@ -324,61 +335,63 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
       </sc-for>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #E4E6EA; font-size: 12px; color: #3D4350">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #ECE6DC; font-size: 12px; color: #4A4741">
       <sc-for list="{{calLegend}}" as="l" hint-placeholder-count="3">
         <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: {{l.c}}"></span>{{l.l}}</span>
       </sc-for>
-      <span style="color: #5A6170">{{legendNote}}</span>
+      <span style="color: #6E6A64">{{legendNote}}</span>
       <span style="display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #B45314"></span>Lowest SpO₂ under 89%</span>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 10px; font-size: 11.5px; color: #3D4350">
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 10px; font-size: 11.5px; color: #4A4741">
       <sc-for list="{{miniLegend}}" as="g" hint-placeholder-count="3">
         <span style="display: flex; align-items: center; gap: 4px">
           <span style="font-weight: 600; margin-right: 4px">{{g.title}}</span>
-          <span style="color: #5A6170; margin-right: 2px">{{g.lo}}</span>
+          <span style="color: #6E6A64; margin-right: 2px">{{g.lo}}</span>
           <sc-for list="{{g.sw}}" as="s" hint-placeholder-count="5"><span title="{{s.l}}" style="width: 14px; height: 10px; border-radius: 2px; background: {{s.c}}"></span></sc-for>
-          <span style="color: #5A6170; margin-left: 2px">{{g.hi}}</span>
+          <span style="color: #6E6A64; margin-left: 2px">{{g.hi}}</span>
         </span>
       </sc-for>
     </div>
+    </div>
+    </sc-if>
   </section>
 
 </main>
 
 <aside style="flex: {{asideFlex}}; min-width: 0">
   <sc-if value="{{sumOpen}}" hint-placeholder-val="{{ true }}">
-    <section style="background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 4px; padding: 20px 22px">
+    <section style="background: #FFFFFF; border: 1px solid #E1DCD3; border-radius: 24px; padding: 24px">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
         <div>
           <h2 style="margin: 0; font-size: 16px; font-weight: 600">Summary · nightly averages</h2>
-          <p style="margin: 4px 0 6px; font-size: 12px; color: #5A6170">Trend column shows weekly averages across both months, latest in black.</p>
+          <p style="margin: 4px 0 6px; font-size: 12px; color: #6E6A64">Trend column shows weekly averages across both months, latest in black.</p>
         </div>
-        <button type="button" aria-label="Collapse summary" title="Collapse summary" onClick="{{toggleSum}}" style="flex: none; width: 40px; height: 40px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17l5-5-5-5"></path><path d="M6 17l5-5-5-5"></path></svg></button>
+        <button type="button" aria-label="Collapse summary" title="Collapse summary" onClick="{{toggleSum}}" style="flex: none; width: 40px; height: 40px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 17l5-5-5-5"></path><path d="M6 17l5-5-5-5"></path></svg></button>
       </div>
       <div style="display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.9fr)) 64px; column-gap: 10px; align-items: center; font-size: 12.5px">
-        <div style="padding: 10px 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170">METRIC</div>
-        <div style="padding: 10px 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: right">{{colA}}</div>
-        <div style="padding: 10px 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: right">{{colB}}</div>
-        <div style="padding: 10px 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: right">Δ</div>
-        <div style="padding: 10px 0 6px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; text-align: right">TREND</div>
+        <div style="padding: 10px 0 6px; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64">METRIC</div>
+        <div style="padding: 10px 0 6px; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: right">{{colA}}</div>
+        <div style="padding: 10px 0 6px; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: right">{{colB}}</div>
+        <div style="padding: 10px 0 6px; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: right">Δ</div>
+        <div style="padding: 10px 0 6px; font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; text-align: right">TREND</div>
         <sc-for list="{{table}}" as="g" hint-placeholder-count="4">
-          <div style="grid-column: 1 / -1; padding: 14px 0 6px; border-bottom: 1px solid #111418; font-size: 12px; font-weight: 700">{{g.name}}</div>
+          <div style="grid-column: 1 / -1; padding: 14px 0 6px; border-bottom: 1px solid #1C1B1A; font-size: 12px; font-weight: 700">{{g.name}}</div>
           <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4">
-            <div style="padding: 8px 0; border-bottom: 1px solid #E4E6EA; color: #3D4350">{{r.k}}</div>
-            <div style="padding: 8px 0; border-bottom: 1px solid #E4E6EA; text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; color: #3D4350">{{r.sep}}</div>
-            <div style="padding: 8px 0; border-bottom: 1px solid #E4E6EA; text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 600">{{r.oct}}</div>
-            <div style="padding: 8px 0; border-bottom: 1px solid #E4E6EA; text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 600; color: {{r.dc}}">{{r.d}}</div>
-            <div style="padding: 8px 0; border-bottom: 1px solid #E4E6EA; height: 34px; box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px">
+            <div style="padding: 8px 0; border-bottom: 1px solid #ECE6DC; color: #4A4741">{{r.k}}</div>
+            <div style="padding: 8px 0; border-bottom: 1px solid #ECE6DC; text-align: right; white-space: nowrap; font-family: Inter,system-ui,sans-serif; color: #4A4741">{{r.sep}}</div>
+            <div style="padding: 8px 0; border-bottom: 1px solid #ECE6DC; text-align: right; white-space: nowrap; font-family: Inter,system-ui,sans-serif; font-weight: 600">{{r.oct}}</div>
+            <div style="padding: 8px 0; border-bottom: 1px solid #ECE6DC; text-align: right; white-space: nowrap; font-family: Inter,system-ui,sans-serif; font-weight: 600; color: {{r.dc}}">{{r.d}}</div>
+            <div style="padding: 8px 0; border-bottom: 1px solid #ECE6DC; height: 34px; box-sizing: border-box; display: flex; align-items: flex-end; gap: 2px">
               <sc-for list="{{r.weeks}}" as="w" hint-placeholder-count="9"><span style="flex: 1 1 0; height: {{w.h}}%; background: {{w.c}}"></span></sc-for>
             </div>
           </sc-for>
         </sc-for>
       </div>
-      <p style="margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #5A6170">{{deltaNote}} Blue is better, orange is worse, grey has no good direction.</p>
+      <p style="margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: #6E6A64">{{deltaNote}} Blue is better, orange is worse, grey has no good direction.</p>
     </section>
   </sc-if>
   <sc-if value="{{sumClosed}}" hint-placeholder-val="{{ false }}">
-    <button type="button" aria-label="Show summary" title="Show summary" onClick="{{toggleSum}}" style="width: 52px; min-height: 240px; box-sizing: border-box; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0">
+    <button type="button" aria-label="Show summary" title="Show summary" onClick="{{toggleSum}}" style="width: 52px; min-height: 240px; box-sizing: border-box; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 12px 0">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-5-5 5-5"></path><path d="M18 17l-5-5 5-5"></path></svg>
       <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 600; letter-spacing: 0.02em">{{sumLabel}}</span>
     </button>
@@ -386,80 +399,134 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
 </aside>
 
 </div>
+</sc-if>
 
-<section style="background: #FFFFFF; border: 1px solid #D9DCE1; border-radius: 4px; padding: 20px 22px">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #E4E6EA">
+<section style="background: #FFFFFF; border: 1px solid #E1DCD3; border-radius: 24px; padding: 24px">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #ECE6DC">
     <div>
-      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #2459C6">{{nv.eyebrow}}</div>
+      <div style="font-family: Inter,system-ui,sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #2459C6">{{nv.eyebrow}}</div>
       <h2 style="margin: 4px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">{{nv.date}}</h2>
-      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A6170; margin-top: 2px">{{nv.sub}}</div>
+      <div style="font-family: Inter,system-ui,sans-serif; font-size: 12px; color: #6E6A64; margin-top: 2px">{{nv.sub}}</div>
     </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px">
-      <button type="button" onClick="{{nv.prev}}" disabled="{{nv.prevDis}}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{nv.prevOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Previous night</button>
-      <button type="button" onClick="{{nv.next}}" disabled="{{nv.nextDis}}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px 0 14px; border: 1px solid #D9DCE1; border-radius: 4px; background: #FFFFFF; color: #111418; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{nv.nextOp}}">Next night<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #6E6A64">DATE
+        <input type="date" aria-label="Pick a night by its morning date" value="{{nv.dateVal}}" min="{{nv.dateMin}}" max="{{nv.dateMax}}" onChange="{{nv.pickDate}}" style="min-height: 40px; box-sizing: border-box; border: 1px solid #CCC6BC; border-radius: 9999px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 500; background: #FFFFFF; color: #1C1B1A">
+      </label>
+      <button type="button" onClick="{{nv.prev}}" disabled="{{nv.prevDis}}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{nv.prevOp}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Previous night</button>
+      <button type="button" onClick="{{nv.next}}" disabled="{{nv.nextDis}}" style="display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px 0 14px; border: 1px solid #E1DCD3; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; opacity: {{nv.nextOp}}">Next night<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
       <sc-if value="{{nv.notLast}}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{nv.last}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #111418; border-radius: 4px; background: #111418; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Back to last night</button>
+        <button type="button" onClick="{{nv.last}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #4A4741; border-radius: 9999px; background: #4A4741; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Back to last night</button>
       </sc-if>
     </div>
   </div>
 
-  <div style="display: flex; flex-wrap: wrap; gap: 28px 36px; margin-top: 18px">
-    <div style="flex: 999 1 600px; min-width: 0">
-      <div style="font-size: 13px; font-weight: 600; margin-bottom: 10px">{{nv.head}}</div>
+  <div style="display: flex; flex-direction: column; gap: 22px; margin-top: 18px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; padding-bottom: 22px; border-bottom: 1px solid #ECE6DC">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+        <svg width="172" height="172" viewBox="0 0 48 48" role="img" aria-label="{{nv.ringAria}}" style="flex: none">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#E1DEF8" stroke-width="4.5"></circle>
+          <circle cx="24" cy="24" r="20" fill="none" stroke="#3F33A8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="{{nv.r1}}" transform="rotate(-90 24 24)"></circle>
+          <circle cx="24" cy="24" r="14.5" fill="none" stroke="#FBF0C8" stroke-width="4.5"></circle>
+          <circle cx="24" cy="24" r="14.5" fill="none" stroke="#F5D04A" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="{{nv.r2}}" transform="rotate(-90 24 24)"></circle>
+          <circle cx="24" cy="24" r="9" fill="none" stroke="#D8EAF7" stroke-width="4.5"></circle>
+          <circle cx="24" cy="24" r="9" fill="none" stroke="#2E86C9" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="{{nv.r3}}" transform="rotate(-90 24 24)"></circle>
+          <text x="24" y="24" text-anchor="middle" dominant-baseline="central" font-family="Fraunces, Georgia, serif" font-size="3.3" fill="#1C1B1A">{{nv.totalS}}</text>
+        </svg>
+        <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+          <sc-for list="{{nv.goals}}" as="g" hint-placeholder-count="3">
+            <div style="display: flex; align-items: flex-start; gap: 8px">
+              <span style="width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex: none; background: {{g.c}}"></span>
+              <div style="display: flex; flex-direction: column">
+                <span style="font-size: 12px; color: #4A4741">{{g.l}}</span>
+                <span style="font-family: Fraunces, Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1.15; white-space: nowrap">{{g.v}}</span><span style="font-size: 12px; font-weight: 600; color: {{g.tc}}">{{g.p}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px 18px">
+        <sc-for list="{{nv.stats}}" as="t" hint-placeholder-count="6">
+          <div style="width: 100px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+            <div style="width: 80px; height: 80px; border-radius: 50%; box-sizing: border-box; background: #F7F1E8; border: 1px solid {{t.bd}}; display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-size: 23px; color: {{t.c}}; white-space: nowrap">{{t.n}}</div>
+            <div style="font-size: 12px; line-height: 1.3; color: #6E6A64">{{t.l}}<span style="color: #A8A5A0">{{t.u}}</span></div>
+            <div style="font-size: 11px; line-height: 1.3; color: {{t.c}}">{{t.note}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="min-width: 0">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 10px">
+        <div style="font-size: 13px; font-weight: 600">{{nv.head}} <span style="font-weight: 400; color: #6E6A64">· drag across the chart to zoom · click a label to show only that row</span></div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+          <sc-if value="{{nv.zoomed}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12px; color: #4A4741">Zoomed to {{nv.zoomLabel}}</span>
+            <button type="button" onClick="{{nv.zReset}}" style="min-height: 32px; padding: 0 12px; border: 1px solid #4A4741; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Reset zoom</button>
+          </sc-if>
+          <sc-if value="{{nv.focusOn}}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{nv.showAll}}" style="min-height: 32px; padding: 0 12px; border: 1px solid #4A4741; border-radius: 9999px; background: #FFFFFF; color: #1C1B1A; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer">Show all rows</button>
+          </sc-if>
+        </div>
+      </div>
       <div style="overflow-x: auto">
-        <div style="min-width: 520px">
+        <div onPointerDown="{{nv.zDown}}" onPointerMove="{{nv.zMove}}" onPointerUp="{{nv.zUp}}" onPointerCancel="{{nv.zUp}}" onDblClick="{{nv.zReset}}" style="position: relative; min-width: 520px; cursor: crosshair; touch-action: pan-y; user-select: none">
           <div style="display: flex; gap: 10px">
-            <div style="width: 52px; flex: none; display: flex; flex-direction: column">
-              <sc-for list="{{lanes}}" as="ln" hint-placeholder-count="4">
-                <span style="height: 36px; display: flex; align-items: center; justify-content: flex-end; font-size: 12px; color: #3D4350">{{ln.l}}</span>
+            <div style="width: 64px; flex: none; display: flex; flex-direction: column">
+              <sc-for list="{{nv.laneBtns}}" as="ln" hint-placeholder-count="1">
+                <button type="button" aria-pressed="{{ln.pressed}}" title="{{ln.title}}" onClick="{{ln.pick}}" style="height: 52px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: {{ln.fw}}; color: {{ln.tc}}; opacity: {{ln.op}}; text-decoration: {{ln.ud}}; text-underline-offset: 3px; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ln.c}}"></span>{{ln.l}}</button>
               </sc-for>
             </div>
-            <div style="position: relative; flex: 1 1 auto; min-width: 0; height: 144px; background: repeating-linear-gradient(180deg, #F7F8FA 0px, #F7F8FA 35px, #E4E6EA 35px, #E4E6EA 36px)">
+            <div data-plot style="position: relative; flex: 1 1 auto; min-width: 0; height: 208px; overflow: hidden; background: repeating-linear-gradient(180deg, #FBF8F3 0px, #FBF8F3 51px, #ECE6DC 51px, #ECE6DC 52px)">
               <sc-for list="{{nv.ticks}}" as="t" hint-placeholder-count="9">
-                <div style="position: absolute; top: 0; bottom: 0; left: {{t.l}}%; border-left: 1px solid #E4E6EA"></div>
+                <div style="position: absolute; top: 0; bottom: 0; left: {{t.l}}%; border-left: 1px solid #ECE6DC"></div>
               </sc-for>
               <sc-for list="{{nv.hyp}}" as="s" hint-placeholder-count="14">
-                <div title="{{s.tip}}" style="position: absolute; left: {{s.l}}%; width: {{s.w}}%; top: {{s.top}}px; height: 28px; background: {{s.bg}}; border-radius: 2px"></div>
+                <div title="{{s.tip}}" style="position: absolute; left: {{s.l}}%; width: {{s.w}}%; top: {{s.top}}px; height: 40px; background: {{s.bg}}; border-radius: 3px"></div>
               </sc-for>
             </div>
           </div>
           <sc-if value="{{nv.hasCpap}}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; gap: 10px; margin-top: 8px">
-              <div style="width: 52px; flex: none; display: flex; flex-direction: column">
-                <span style="height: 22px; display: flex; align-items: center; justify-content: flex-end; font-size: 12px; color: #3D4350">Mask</span>
-                <span style="height: 36px; display: flex; align-items: center; justify-content: flex-end; font-size: 12px; color: #3D4350">Events</span>
+              <div style="width: 64px; flex: none; display: flex; flex-direction: column">
+                <sc-for list="{{nv.maskBtn}}" as="ln" hint-placeholder-count="1">
+                <button type="button" aria-pressed="{{ln.pressed}}" title="{{ln.title}}" onClick="{{ln.pick}}" style="height: 28px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: {{ln.fw}}; color: {{ln.tc}}; opacity: {{ln.op}}; text-decoration: {{ln.ud}}; text-underline-offset: 3px; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ln.c}}"></span>{{ln.l}}</button>
+              </sc-for>
+              <sc-for list="{{nv.evBtn}}" as="ln" hint-placeholder-count="1">
+                <button type="button" aria-pressed="{{ln.pressed}}" title="{{ln.title}}" onClick="{{ln.pick}}" style="height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: {{ln.fw}}; color: {{ln.tc}}; opacity: {{ln.op}}; text-decoration: {{ln.ud}}; text-underline-offset: 3px; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ln.c}}"></span>{{ln.l}}</button>
+              </sc-for>
               </div>
-              <div style="position: relative; flex: 1 1 auto; min-width: 0; height: 58px">
+              <div style="position: relative; flex: 1 1 auto; min-width: 0; height: 72px; overflow: hidden">
                 <sc-for list="{{nv.ticks}}" as="t" hint-placeholder-count="9">
-                  <div style="position: absolute; top: 0; bottom: 0; left: {{t.l}}%; border-left: 1px solid #E4E6EA"></div>
+                  <div style="position: absolute; top: 0; bottom: 0; left: {{t.l}}%; border-left: 1px solid #ECE6DC"></div>
                 </sc-for>
-                <div style="position: absolute; left: 0; right: 0; top: 4px; height: 14px; background: #EEF0F3; border-radius: 2px"></div>
+                <div style="position: absolute; left: 0; right: 0; top: 6px; height: 16px; background: #F3EEE6; border-radius: 3px"></div>
                 <sc-for list="{{nv.mask}}" as="m" hint-placeholder-count="2">
-                  <div title="{{m.tip}}" style="position: absolute; top: 4px; height: 14px; left: {{m.l}}%; width: {{m.w}}%; background: #0F172A; border-radius: 2px"></div>
+                  <div title="{{m.tip}}" style="position: absolute; top: 6px; height: 16px; left: {{m.l}}%; width: {{m.w}}%; background: #0F172A; border-radius: 2px"></div>
                 </sc-for>
                 <sc-for list="{{nv.events}}" as="e" hint-placeholder-count="12">
-                  <div title="{{e.tip}}" style="position: absolute; top: {{e.top}}px; left: {{e.l}}%; width: 3px; height: 10px; margin-left: -1.5px; background: {{e.c}}; border-radius: 1px"></div>
+                  <div title="{{e.tip}}" style="position: absolute; top: {{e.top}}px; left: {{e.l}}%; width: 3px; height: 12px; margin-left: -1.5px; background: {{e.c}}; border-radius: 1px"></div>
                 </sc-for>
               </div>
             </div>
           </sc-if>
           <sc-if value="{{nv.hasRing}}" hint-placeholder-val="{{ false }}">
             <div style="display: flex; gap: 10px; margin-top: 8px">
-              <div style="position: relative; width: 52px; flex: none; height: 110px">
-                <span style="position: absolute; right: 0; top: 0; font-size: 12px; color: #3D4350">SpO₂</span>
+              <div style="position: relative; width: 64px; flex: none; height: 150px">
+                <div style="position: absolute; right: 0; top: 0"><sc-for list="{{nv.spoBtn}}" as="ln" hint-placeholder-count="1">
+                <button type="button" aria-pressed="{{ln.pressed}}" title="{{ln.title}}" onClick="{{ln.pick}}" style="height: 18px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: {{ln.fw}}; color: {{ln.tc}}; opacity: {{ln.op}}; text-decoration: {{ln.ud}}; text-underline-offset: 3px; cursor: pointer"><span style="width: 8px; height: 8px; border-radius: 50%; flex: none; background: {{ln.c}}"></span>{{ln.l}}</button>
+              </sc-for></div>
                 <sc-for list="{{nv.spoTicks}}" as="t" hint-placeholder-count="2">
-                  <span style="position: absolute; right: 0; top: {{t.top}}%; transform: translateY(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170">{{t.t}}</span>
+                  <span style="position: absolute; right: 0; top: {{t.top}}%; transform: translateY(-50%); font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64">{{t.t}}</span>
                 </sc-for>
               </div>
-              <div style="position: relative; flex: 1 1 auto; min-width: 0; height: 110px; background: #F7F8FA">
+              <div style="position: relative; flex: 1 1 auto; min-width: 0; height: 150px; background: #FBF8F3; overflow: hidden">
                 <sc-for list="{{nv.ticks}}" as="t" hint-placeholder-count="9">
-                  <div style="position: absolute; top: 0; bottom: 0; left: {{t.l}}%; border-left: 1px solid #E4E6EA"></div>
+                  <div style="position: absolute; top: 0; bottom: 0; left: {{t.l}}%; border-left: 1px solid #ECE6DC"></div>
                 </sc-for>
                 <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%">
-                  <line x1="0" x2="1000" y1="{{nv.y95}}" y2="{{nv.y95}}" stroke="#E4E6EA" stroke-width="1" vector-effect="non-scaling-stroke"></line>
-                  <line x1="0" x2="1000" y1="{{nv.y90}}" y2="{{nv.y90}}" stroke="#B4BAC4" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"></line>
-                  <path d="{{nv.spoArea}}" fill="#C9CED6" opacity="0.7"></path>
-                  <path d="{{nv.spoLine}}" fill="none" stroke="#111418" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+                  <line x1="0" x2="1000" y1="{{nv.y95}}" y2="{{nv.y95}}" stroke="#ECE6DC" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                  <line x1="0" x2="1000" y1="{{nv.y90}}" y2="{{nv.y90}}" stroke="#CCC6BC" stroke-width="1" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"></line>
+                  <path d="{{nv.spoArea}}" fill="#D8D1C5" opacity="0.7"></path>
+                  <path d="{{nv.spoLine}}" fill="none" stroke="#1C1B1A" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
                   <sc-if value="{{nv.hasWatch}}" hint-placeholder-val="{{ false }}">
                     <line x1="{{nv.watchX1}}" x2="{{nv.watchX2}}" y1="{{nv.watchY}}" y2="{{nv.watchY}}" stroke="#3C69D9" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"></line>
                   </sc-if>
@@ -468,70 +535,41 @@ button:focus-visible,select:focus-visible{outline:2px solid #2459C6;outline-offs
             </div>
           </sc-if>
           <div style="display: flex; gap: 10px; margin-top: 6px">
-            <div style="width: 52px; flex: none"></div>
+            <div style="width: 64px; flex: none"></div>
             <div style="position: relative; flex: 1 1 auto; min-width: 0; height: 16px">
               <sc-for list="{{nv.ticks}}" as="t" hint-placeholder-count="9">
-                <span style="position: absolute; left: {{t.l}}%; top: 0; transform: translateX(-50%); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5A6170; white-space: nowrap">{{t.t}}</span>
+                <span style="position: absolute; left: {{t.l}}%; top: 0; transform: translateX(-50%); font-family: Inter,system-ui,sans-serif; font-size: 11px; color: #6E6A64; white-space: nowrap">{{t.t}}</span>
               </sc-for>
             </div>
           </div>
         </div>
       </div>
       <sc-if value="{{nv.hasBreathing}}" hint-placeholder-val="{{ false }}">
-        <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: #3D4350">
+        <div style="display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: #4A4741">
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #0F172A"></span>Mask on (ResMed)</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 3px; height: 12px; background: #C2410C"></span>Central apnea</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 3px; height: 12px; background: #0D9488"></span>Obstructive apnea</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 3px; height: 12px; background: #8B5CF6"></span>Other / hypopnea</span>
-          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 2px; background: #111418"></span>Ring SpO₂ (shaded: per-minute low)</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 2px; background: #4A4741"></span>Ring SpO₂ (shaded: per-minute low)</span>
           <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; border-top: 2px dashed #3C69D9"></span>Watch SpO₂ average</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #ECE6DC">
           <sc-for list="{{nv.breath}}" as="t" hint-placeholder-count="6">
-            <div><div style="font-size: 11px; color: #5A6170">{{t.l}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; white-space: nowrap; color: {{t.c}}">{{t.v}}</div><div style="font-size: 11px; color: #5A6170">{{t.note}}</div></div>
+            <div><div style="font-size: 11px; color: #6E6A64">{{t.l}}</div><div style="font-family: Inter,system-ui,sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap; color: {{t.c}}">{{t.v}}</div><div style="font-size: 11px; color: #6E6A64">{{t.note}}</div></div>
           </sc-for>
         </div>
       </sc-if>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #ECE6DC">
         <sc-for list="{{nv.times}}" as="t" hint-placeholder-count="5">
-          <div><div style="font-size: 11px; color: #5A6170">{{t.l}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; white-space: nowrap">{{t.v}}</div></div>
+          <div><div style="font-size: 11px; color: #6E6A64">{{t.l}}</div><div style="font-family: Inter,system-ui,sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap">{{t.v}}</div></div>
         </sc-for>
       </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #E4E6EA">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #ECE6DC">
         <sc-for list="{{nv.stages}}" as="s" hint-placeholder-count="5">
           <div style="display: flex; flex-direction: column; gap: 4px">
-            <span style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #3D4350"><span style="width: 10px; height: 10px; background: {{s.c}}"></span>{{s.name}}</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; white-space: nowrap">{{s.v}} <span style="font-size: 11px; font-weight: 500; color: #5A6170">{{s.pct}}%</span></span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4A4741"><span style="width: 10px; height: 10px; background: {{s.c}}"></span>{{s.name}}</span>
+            <span style="font-family: Inter,system-ui,sans-serif; font-size: 15px; font-weight: 600; white-space: nowrap">{{s.v}} <span style="font-size: 11px; font-weight: 500; color: #6E6A64">{{s.pct}}%</span></span>
           </div>
-        </sc-for>
-      </div>
-    </div>
-
-    <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
-        <svg width="128" height="128" viewBox="0 0 48 48" role="img" aria-label="{{nv.ringAria}}" style="flex: none">
-          <circle cx="24" cy="24" r="20" fill="none" stroke="#E1DEF8" stroke-width="4.5"></circle>
-          <circle cx="24" cy="24" r="20" fill="none" stroke="#3F33A8" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="{{nv.r1}}" transform="rotate(-90 24 24)"></circle>
-          <circle cx="24" cy="24" r="14.5" fill="none" stroke="#FBF0C8" stroke-width="4.5"></circle>
-          <circle cx="24" cy="24" r="14.5" fill="none" stroke="#F5D04A" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="{{nv.r2}}" transform="rotate(-90 24 24)"></circle>
-          <circle cx="24" cy="24" r="9" fill="none" stroke="#D8EAF7" stroke-width="4.5"></circle>
-          <circle cx="24" cy="24" r="9" fill="none" stroke="#2E86C9" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="{{nv.r3}}" transform="rotate(-90 24 24)"></circle>
-        </svg>
-        <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-          <sc-for list="{{nv.goals}}" as="g" hint-placeholder-count="3">
-            <div style="display: flex; align-items: flex-start; gap: 8px">
-              <span style="width: 10px; height: 10px; border-radius: 50%; margin-top: 4px; flex: none; background: {{g.c}}"></span>
-              <div style="display: flex; flex-direction: column">
-                <span style="font-size: 12px; color: #3D4350">{{g.l}}</span>
-                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; white-space: nowrap">{{g.v}} <span style="font-size: 12px; font-weight: 600; color: {{g.tc}}">{{g.p}}</span></span>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; padding-top: 14px; border-top: 1px solid #E4E6EA">
-        <sc-for list="{{nv.stats}}" as="t" hint-placeholder-count="6">
-          <div><div style="font-size: 11px; color: #5A6170">{{t.l}}</div><div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; white-space: nowrap; color: {{t.c}}">{{t.v}}</div><div style="font-size: 11px; color: {{t.c}}">{{t.note}}</div></div>
         </sc-for>
       </div>
     </div>
@@ -565,7 +603,8 @@ class Component extends DCLogic {
     this._cpap = D; this._cpapN = CN; this._o2 = O2;
     this._d = null; this._dKey = null; this._calKey = null;
   }
-  nightView(n) {
+  nightView(n, opts) {
+    opts = opts || {};
     const P = this.pal();
     const NAME = { deep: 'Deep sleep', core: n.staged ? 'Core sleep' : 'Asleep', rem: 'REM sleep', awake: 'Awake', bed: 'Falling asleep' };
     const LANE = { awake: 0, bed: 0, rem: 1, core: 2, deep: 3 };
@@ -576,38 +615,45 @@ class Component extends DCLogic {
     if (cn) cn.sessions.forEach(s => { t0 = Math.min(t0, s[0]); t1 = Math.max(t1, s[1]); });
     if (o) { t0 = Math.min(t0, o.start); t1 = Math.max(t1, o.end); }
     t0 = Math.max(-180, t0); t1 = Math.min(960, t1);
+    // zoom: a dragged window inside the night; focus: show one row only
+    const z = opts.zoom, zoomed = !!(z && z[1] - z[0] >= 5 && (z[0] > t0 || z[1] < t1));
+    if (zoomed) { t0 = Math.max(t0, z[0]); t1 = Math.min(t1, z[1]); }
+    const f = opts.focus || null, show = k => !f || f === k;
     const span = Math.max(1, t1 - t0), X = t => (t - t0) / span * 100;
+    const inWin = (a, b) => b > t0 && a < t1, ca = a => Math.max(a, t0), cb = b => Math.min(b, t1);
     const v = {
-      hyp: n.all.map(s => ({
-        l: X(s.a).toFixed(2), w: Math.max(0.35, (s.b - s.a) / span * 100).toFixed(2), top: LANE[s.st] * 36 + 4, bg: P.stage[s.st],
+      t0: t0, t1: t1, zoomed: zoomed, zoomLabel: this.clock(t0) + ' – ' + this.clock(t1),
+      hyp: n.all.filter(s => inWin(s.a, s.b) && show(s.st === 'bed' ? 'awake' : s.st)).map(s => ({
+        l: X(ca(s.a)).toFixed(2), w: Math.max(0.35, (cb(s.b) - ca(s.a)) / span * 100).toFixed(2), top: LANE[s.st] * 52 + 6, bg: P.stage[s.st],
         tip: (s.fin ? 'Awake, still in bed' : NAME[s.st]) + ' · ' + this.clock(s.a) + ' – ' + this.clock(s.b) + ' · ' + this.dur(s.b - s.a)
       })),
       ticks: [], hasCpap: !!cn, hasRing: !!o, hasBreathing: !!(cn || o || r), mask: [], events: [], breath: [],
       head: 'Sleep stages' + (cn ? ' + CPAP' : '') + (o ? ' + O2 ring' : '') + ' · hover a block for times',
       spoTicks: [], spoLine: '', spoArea: '', y90: 0, y95: 0, hasWatch: false, watchY: 0, watchX1: 0, watchX2: 0
     };
-    const step = span > 720 ? 120 : 60;
-    for (let h = Math.ceil(t0 / step) * step; h <= t1; h += step) v.ticks.push({ l: X(h).toFixed(2), t: this.hourLabel(h) });
+    const step = span > 720 ? 120 : span > 300 ? 60 : span > 120 ? 30 : span > 50 ? 10 : 5;
+    for (let h = Math.ceil(t0 / step) * step; h <= t1; h += step) v.ticks.push({ l: X(h).toFixed(2), t: step >= 60 ? this.hourLabel(h) : this.clock(h) });
     let evs = [];
     if (cn) {
-      v.mask = cn.sessions.map(s => ({ l: X(s[0]).toFixed(2), w: Math.max(0.3, (s[1] - s[0]) / span * 100).toFixed(2), tip: 'Mask on · ' + this.clock(s[0]) + ' – ' + this.clock(s[1]) + ' · ' + this.dur(s[1] - s[0]) }));
+      v.mask = cn.sessions.filter(s => show('mask') && inWin(s[0], s[1])).map(s => ({ l: X(ca(s[0])).toFixed(2), w: Math.max(0.3, (cb(s[1]) - ca(s[0])) / span * 100).toFixed(2), tip: 'Mask on · ' + this.clock(s[0]) + ' – ' + this.clock(s[1]) + ' · ' + this.dur(s[1] - s[0]) }));
       evs = cn.events.filter(e => EVC[e[0]]);
-      v.events = evs.map(e => ({ l: X(e[1]).toFixed(2), top: EVY[e[0]] + 22, c: EVC[e[0]], tip: EVN[e[0]] + ' · ' + this.clock(e[1]) + ' · ' + Math.round(e[2]) + ' s' }));
+      v.events = evs.filter(e => show('events') && e[1] >= t0 && e[1] <= t1).map(e => ({ l: X(e[1]).toFixed(2), top: Math.round(EVY[e[0]] * 1.2) + 28, c: EVC[e[0]], tip: EVN[e[0]] + ' · ' + this.clock(e[1]) + ' · ' + Math.round(e[2]) + ' s' }));
     }
     if (o) {
       const lo = 84, hi = 100, Y = s => (100 - (Math.max(lo, Math.min(hi, s)) - lo) / (hi - lo) * 100).toFixed(1);
       const pts = o.series.filter(p => p[0] >= t0 && p[0] <= t1);
+      if (!show('spo2')) pts.length = 0;
       v.spoLine = pts.map((p, k) => (k ? 'L' : 'M') + (X(p[0]) * 10).toFixed(1) + ',' + Y(p[1])).join('');
       v.spoArea = pts.length ? v.spoLine + pts.slice().reverse().map(p => 'L' + (X(p[0]) * 10).toFixed(1) + ',' + Y(p[2])).join('') + 'Z' : '';
       v.y90 = Y(90); v.y95 = Y(95);
       v.spoTicks = [{ t: '95', top: Y(95) }, { t: '90', top: Y(90) }];
-      if (n.spo2 != null) { v.hasWatch = true; v.watchY = Y(n.spo2); v.watchX1 = (X(n.onset) * 10).toFixed(1); v.watchX2 = (X(n.wake) * 10).toFixed(1); }
+      if (n.spo2 != null && show('spo2') && inWin(n.onset, n.wake)) { v.hasWatch = true; v.watchY = Y(n.spo2); v.watchX1 = (X(ca(n.onset)) * 10).toFixed(1); v.watchX2 = (X(cb(n.wake)) * 10).toFixed(1); }
     }
     if (v.hasBreathing) {
       let covered = 0;
       if (cn) n.all.forEach(s => { if (s.st === 'deep' || s.st === 'core' || s.st === 'rem') cn.sessions.forEach(m => { covered += Math.max(0, Math.min(s.b, m[1]) - Math.max(s.a, m[0])); }); });
       const cnt = k => evs.filter(e => e[0] === k).length;
-      const K = '#111418', BAD = '#B45314';
+      const K = '#1C1B1A', BAD = '#B45314';
       v.breath = [
         { l: 'Mask on', v: r ? this.dur(r.use) : '—', c: K, note: r ? (r.use >= 240 ? 'met 4 h' : 'under 4 h') : 'CPAP not used' },
         { l: 'Sleep covered', v: cn ? Math.round(covered / Math.max(1, n.asleep) * 100) + '%' : '—', c: K, note: cn ? 'of tracked sleep' : '' },
@@ -630,6 +676,14 @@ class Component extends DCLogic {
       (byMonth[x.mkey] = byMonth[x.mkey] || []).push(x);
     });
     const keys = Object.keys(byMonth).sort().reverse();
+    // morning date -> { period key, index in that period }, for the date picker
+    this._isoMap = {};
+    keys.slice().reverse().forEach(k => {
+      const y = +k.slice(0, 4), m = +k.slice(5, 7) - 1, prev = this.mk(m === 0 ? y - 1 : y, m === 0 ? 11 : m - 1);
+      const base = (byMonth[prev] || []).length, n = base + byMonth[k].length;
+      byMonth[k].forEach((x, j) => { this._isoMap[new Date(x.t + 864e5).toISOString().slice(0, 10)] = { k: k, i: base + j, n: n }; });
+    });
+    this._isoList = Object.keys(this._isoMap).sort();
     this._byMonth = byMonth;
     this._periods = keys.map(k => {
       const y = +k.slice(0, 4), m = +k.slice(5, 7) - 1, py = m === 0 ? y - 1 : y, pm = m === 0 ? 11 : m - 1;
@@ -673,10 +727,10 @@ class Component extends DCLogic {
   dash(p, C) { return (Math.max(0.001, Math.min(1, p)) * C).toFixed(2) + ' 999'; }
   pal() {
     return {
-      stage: { deep: '#F5D04A', core: '#3C69D9', rem: '#8FC3F2', awake: '#EC8546', bed: 'repeating-linear-gradient(135deg, #A9B1BF 0px, #A9B1BF 1.5px, #E6E9EF 1.5px, #E6E9EF 4.5px)' },
-      share: { bed: '#C9CED6', deep: '#F5D04A', core: '#3C69D9', rem: '#7DB9EE', awake: '#EC8546' },
+      stage: { deep: '#F5D04A', core: '#3C69D9', rem: '#8FC3F2', awake: '#EC8546', bed: 'repeating-linear-gradient(135deg, #A8A5A0 0px, #A8A5A0 1.5px, #E8E2D8 1.5px, #E8E2D8 4.5px)' },
+      share: { bed: '#D8D1C5', deep: '#F5D04A', core: '#3C69D9', rem: '#7DB9EE', awake: '#EC8546' },
       effPal: ['#E3ECFB', '#BBD0F5', '#86ABEC', '#3C69D9', '#2B4FB8'],
-      line: '#EEF0F3', lineStrong: '#B4BAC4', good: '#2459C6', bad: '#B45314', muted: '#5A6170', none: '#EEF0F3'
+      line: '#F3EEE6', lineStrong: '#CCC6BC', good: '#2459C6', bad: '#B45314', muted: '#6E6A64', none: '#F3EEE6'
     };
   }
   miniMetrics() {
@@ -704,7 +758,7 @@ class Component extends DCLogic {
       const w = wkKeys.map(k => self.avg(nights.filter(n => n.wk === k), f)).filter(v => v != null);
       if (!w.length) return [];
       const lo = Math.min.apply(null, w), hi = Math.max.apply(null, w), span = hi - lo || 1;
-      return w.map((v, k) => ({ h: Math.round(18 + (v - lo) / span * 82), c: k === w.length - 1 ? '#111418' : '#A3AAB7' }));
+      return w.map((v, k) => ({ h: Math.round(18 + (v - lo) / span * 82), c: k === w.length - 1 ? '#1C1B1A' : '#A8A5A0' }));
     };
     const defs = [
       ['Schedule', [['In bed', n => n.inBed, 'clock', 0], ['Fell asleep', n => n.onset, 'clock', 0], ['Woke up', n => n.wake, 'clock', 0], ['Time to fall asleep', n => n.lat, 'min', -1]]],
@@ -745,7 +799,7 @@ class Component extends DCLogic {
         wknd: dow === 6 || dow === 0, inBed: x.inBed, lat: lat, onset: x.onset, wake: x.wake, outBed: x.outBed, wakeups: x.wakeups,
         deep: deep, core: core, rem: rem, awake: awake, asleep: asleep, inBedDur: inBedDur, eff: Math.round(asleep / inBedDur * 100), staged: staged,
         spo2: x.spo2, spo2Low: x.spo2Low, hr: x.hr, hrv: x.hrv, rr: x.rr,
-        label: DOW[dow] + ', ' + MON[mon] + ' ' + day, short: MON[mon] + ' ' + day, dowS: DOW[dow],
+        iso: md.toISOString().slice(0, 10), label: DOW[dow] + ', ' + MON[mon] + ' ' + day, short: MON[mon] + ' ' + day, dowS: DOW[dow],
         nightOf: 'Night of ' + MON[pd.getUTCMonth()] + ' ' + pd.getUTCDate() + ' → ' + (pd.getUTCMonth() === mon ? '' : MON[mon] + ' ') + day + (x.src === 'google' ? ' · Google Health' : ' · Apple Health')
       };
       const all = x.segs.map(s => ({ st: s[0], a: s[1], b: s[2], fin: s[3] === 1 }));
@@ -765,7 +819,7 @@ class Component extends DCLogic {
       n.effBg = P.effPal[this.bin(n.eff, [80, 85, 90, 95])];
       n.effTip = n.label + ' · efficiency ' + n.eff + '%';
       n.dot = low ? '8px' : '3px';
-      n.dotC = low ? '#B45314' : (n.spo2Low == null ? 'transparent' : '#C9CED6');
+      n.dotC = low ? '#B45314' : (n.spo2Low == null ? 'transparent' : '#D8D1C5');
       n.spoTip = n.spo2Low == null ? n.label + ' · no SpO₂ data' : n.label + ' · lowest SpO₂ ' + n.spo2Low + '% · avg ' + this.pctS(n.spo2);
       n.awH = Math.min(100, awake / 60 * 100).toFixed(1);
       n.awTip = n.label + ' · awake ' + awake + 'm · ' + n.wakeups + ' wake-ups';
@@ -786,12 +840,12 @@ class Component extends DCLogic {
       n.all = all;
       n.nvTimes = n.det.times.concat([{ l: 'To fall asleep', v: lat + 'm' }]);
       n.nvStats = [
-        { l: 'Efficiency', v: n.eff + '%', c: '#111418', note: '' },
-        { l: 'Awake', v: awake + 'm', c: '#111418', note: '' },
-        { l: 'Wake-ups', v: String(n.wakeups), c: '#111418', note: '' },
-        { l: 'Avg SpO₂', v: this.pctS(n.spo2), c: '#111418', note: '' },
-        { l: 'Lowest SpO₂', v: this.pctS(n.spo2Low), c: low ? '#B45314' : '#111418', note: low ? 'below 89%' : '' },
-        { l: 'Sleeping HR', v: this.bpmS(n.hr), c: '#111418', note: n.hrv == null ? '' : 'HRV ' + Math.round(n.hrv) + ' ms' }
+        { l: 'Efficiency', v: n.eff + '%', c: '#1C1B1A', note: '' },
+        { l: 'Awake', v: awake + 'm', c: '#1C1B1A', note: '' },
+        { l: 'Wake-ups', v: String(n.wakeups), c: '#1C1B1A', note: '' },
+        { l: 'Avg SpO₂', v: this.pctS(n.spo2), c: '#1C1B1A', note: '' },
+        { l: 'Lowest SpO₂', v: this.pctS(n.spo2Low), c: low ? '#B45314' : '#1C1B1A', note: low ? 'below 89%' : '' },
+        { l: 'Sleeping HR', v: this.bpmS(n.hr), c: '#1C1B1A', note: n.hrv == null ? '' : 'HRV ' + Math.round(n.hrv) + ' ms' }
       ];
       nights.push(n);
       byDate[yr + '-' + mon + '-' + day] = n;
@@ -809,7 +863,7 @@ class Component extends DCLogic {
         cells.push({
           blank: false, isDay: true, isFuture: false, day: day, n: n, tip: '', aria: n.label + ', open this night',
           pick: () => self.setState({ sel: n.i, win: 1, off: N - 1 - n.i, hi: -1, hs: -1 }),
-          bd: '1px solid #E1E4E8', bg: '#FFFFFF', pressed: 'false', flagC: n.spo2Low != null && n.spo2Low < 89 ? '#B45314' : 'transparent',
+          bd: '1px solid #E8E2D8', bg: '#FFFFFF', pressed: 'false', flagC: n.spo2Low != null && n.spo2Low < 89 ? '#B45314' : 'transparent',
           bedT: this.clockS(n.inBed), upT: this.clockS(n.wake),
           wl: Math.max(0, (n.inBed - PLOT0) / SPAN * 100).toFixed(1), ww: Math.min(100, n.inBedDur / SPAN * 100).toFixed(1),
           sl: Math.max(0, (n.onset - PLOT0) / SPAN * 100).toFixed(1), sw: Math.min(100, (n.wake - n.onset) / SPAN * 100).toFixed(1),
@@ -841,8 +895,8 @@ class Component extends DCLogic {
     const legend = [{ c: P.stage.deep, l: 'Deep' }, { c: P.stage.core, l: 'Core (or asleep, before stages)' }, { c: P.stage.rem, l: 'REM' }, { c: P.stage.awake, l: 'Awake' }, { c: P.stage.bed, l: 'In bed, not asleep' }];
     const flags = [
       { n: String(nights.filter(n => n.spo2Low != null && n.spo2Low < 89).length), l: 'nights with lowest SpO₂ under 89%', c: '#B45314' },
-      { n: String(nights.filter(n => n.eff < 85).length), l: 'nights under 85% efficiency', c: '#111418' },
-      { n: String(nights.filter(n => n.lat > 30).length), l: 'nights over 30 min to fall asleep', c: '#111418' }
+      { n: String(nights.filter(n => n.eff < 85).length), l: 'nights under 85% efficiency', c: '#1C1B1A' },
+      { n: String(nights.filter(n => n.lat > 30).length), l: 'nights over 30 min to fall asleep', c: '#1C1B1A' }
     ];
     const tabsBase = [['all', 'All metrics'], ['eff', 'Efficiency'], ['total', 'Total sleep'], ['deep', 'Deep'], ['rem', 'REM'], ['awake', 'Awake'], ['sched', 'Bed & wake times']].map(p => ({ key: p[0], l: p[1], pick: () => self.setState({ tab: p[0] }) }));
     const ringBase = ['goal', 'share', 'pct'].map(v => ({ v: v, pick: () => self.setState({ ring: v }) }));
@@ -911,7 +965,7 @@ class Component extends DCLogic {
       calLegend = [{ c: P.share.bed, l: 'Falling asleep' }, { c: P.share.deep, l: 'Deep' }, { c: P.share.core, l: 'Core' }, { c: P.share.rem, l: 'REM' }, { c: P.share.awake, l: 'Awake' }];
       legendNote = 'Full circle = time in bed. Middle number = efficiency.';
     } else if (kind === 'sched') {
-      calLegend = [{ c: '#C9CED6', l: 'In bed' }, { c: '#3C69D9', l: 'Asleep' }];
+      calLegend = [{ c: '#D8D1C5', l: 'In bed' }, { c: '#3C69D9', l: 'Asleep' }];
       legendNote = 'Track runs 8 PM → 12 PM.';
     } else if (tab === 'awake') {
       calLegend = [{ c: spec.c, l: 'Full ring = 60 min awake' }];
@@ -953,7 +1007,7 @@ class Component extends DCLogic {
     if (!this._periods || !this._periods.length) {
       const msg = st.err ? 'Could not load sleep data · ' + st.err : (st.loaded ? 'No nights found in the data file.' : 'Loading sleep data…');
       return {
-        ready: false, notReady: true, loadMsg: msg, title: 'Sleep report', coverage: '', sources: '', flags: [], periods: [], periodVal: '', pickPeriod: () => {},
+        full: !st.nightOnly, ready: false, notReady: true, loadMsg: msg, title: 'Sleep report', coverage: '', sources: '', flags: [], periods: [], periodVal: '', pickPeriod: () => {},
         per: { earlier: () => {}, later: () => {}, earlierDis: true, laterDis: true, earlierOp: 0.35, laterOp: 0.35 }
       };
     }
@@ -982,9 +1036,9 @@ class Component extends DCLogic {
     const vis0 = D.nights.slice(start, start + W);
     const H = { 1: 560, 7: 520, 30: 450, 59: 380 }[win];
     const vis = vis0.map(n => {
-      const colBg = n.i === hi ? 'rgba(17, 20, 24, 0.07)' : (!single && n.i === sel ? 'rgba(36, 89, 198, 0.08)' : 'transparent');
+      const colBg = n.i === hi ? 'rgba(28,27,26, 0.07)' : (!single && n.i === sel ? 'rgba(36, 89, 198, 0.08)' : 'transparent');
       if (n.i !== hi) return Object.assign({}, n, { colBg: colBg });
-      return Object.assign({}, n, { colBg: colBg, segs: n.segs.map((s, j) => j === hs ? Object.assign({}, s, { ring: '0 0 0 2px #111418' }) : s) });
+      return Object.assign({}, n, { colBg: colBg, segs: n.segs.map((s, j) => j === hs ? Object.assign({}, s, { ring: '0 0 0 2px #1C1B1A' }) : s) });
     });
     let lastMon = -1;
     const xlabels = vis0.map(n => {
@@ -999,7 +1053,7 @@ class Component extends DCLogic {
       later: () => self.setState(single ? { off: off - 1, sel: start + 1, hi: -1, hs: -1 } : { off: Math.max(off - W, 0), hi: -1, hs: -1 }),
       laterDis: off <= 0, laterOp: off <= 0 ? 0.35 : 1
     };
-    const pressed = on => ({ pressed: on ? 'true' : 'false', bg: on ? '#111418' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111418' });
+    const pressed = on => ({ pressed: on ? 'true' : 'false', bg: on ? '#4A4741' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1C1B1A' });
     const winBtns = [[1, '1 night'], [7, '7 nights'], [30, '30 nights'], [59, '2 months']].map(w => Object.assign({
       l: w[1], pick: () => self.setState({ win: w[0], off: Math.max(0, Math.min(N - eff(w[0]), N - 1 - sel)), hi: -1, hs: -1 })
     }, pressed(w[0] === win)));
@@ -1013,8 +1067,8 @@ class Component extends DCLogic {
     const cal = this.calendar(tab, ring, g);
     const months = cal.months.map(m => ({
       name: m.name,
-      cells: m.cells.map(c => (c.isDay && c.n.i === sel) ? Object.assign({}, c, { bd: '2px solid #111418', bg: '#F3F5F9', pressed: 'true' }) : c),
-      minis: m.minis.map(mi => ({ title: mi.title, avg: mi.avg, cells: mi.cells.map(c => (c.isDay && c.i === sel) ? Object.assign({}, c, { ring: '0 0 0 1.5px #111418' }) : c) }))
+      cells: m.cells.map(c => (c.isDay && c.n.i === sel) ? Object.assign({}, c, { bd: '2px solid #1C1B1A', bg: '#F7F3EC', pressed: 'true' }) : c),
+      minis: m.minis.map(mi => ({ title: mi.title, avg: mi.avg, cells: mi.cells.map(c => (c.isDay && c.i === sel) ? Object.assign({}, c, { ring: '0 0 0 1.5px #1C1B1A' }) : c) }))
     }));
     const tabs = D.tabsBase.map(t => Object.assign({ l: t.l, pick: t.pick }, pressed(t.key === tab)));
     const ringLabels = { goal: 'Goal rings', share: 'Share of night', pct: '% of ' + this.gt(gS) + ' goal' };
@@ -1025,25 +1079,90 @@ class Component extends DCLogic {
     const setSel = i => self.setState(single ? { sel: i, off: N - 1 - i, hi: -1, hs: -1 } : { sel: i });
     const ps = sn.asleep / gS, pd = (sn.deep || 0) / g.deep, pr = (sn.rem || 0) / g.rem;
     const pcs = p => Math.round(p * 100) + '%';
-    const tc = p => p >= 1 ? '#3F33A8' : '#5A6170';
+    const tc = p => p >= 1 ? '#3F33A8' : '#6E6A64';
     const isLatest = sel === N - 1 && pIdx === 0;
-    const nv = Object.assign(this.nightView(sn), {
+    const isoAt = this._isoList.indexOf(sn.iso);
+    const goIso = step => {
+      const m = self._isoMap[self._isoList[isoAt + step]];
+      if (!m) return;
+      if (m.k === pKey) setSel(m.i);
+      else self.setState({ period: m.k, sel: m.i, off: Math.max(0, m.n - 1 - m.i), hi: -1, hs: -1 });
+    };
+    const nz = st.nzKey === sn.iso ? st.nz : null, focus = st.nf || null;
+    const nvBase = this.nightView(sn, { zoom: nz, focus: focus });
+    const lb = (k, l, c) => ({
+      l: l, c: c, pressed: focus === k ? 'true' : 'false', fw: focus === k ? 700 : 500, tc: focus === k ? '#1C1B1A' : '#4A4741',
+      op: focus && focus !== k ? 0.45 : 1, ud: focus === k ? 'underline' : 'none',
+      title: focus === k ? 'Showing only ' + l + ' · click to show all rows' : 'Show only ' + l,
+      pick: () => self.setState({ nf: focus === k ? null : k })
+    });
+    const PS = this.pal().stage;
+    const zoomTo = (a, b) => self.setState({ nz: [a, b], nzKey: sn.iso });
+    const nv = Object.assign(nvBase, {
+      laneBtns: [lb('awake', 'Awake', PS.awake), lb('rem', 'REM', PS.rem), lb('core', 'Core', PS.core), lb('deep', 'Deep', PS.deep)],
+      maskBtn: [lb('mask', 'Mask', '#0F172A')], evBtn: [lb('events', 'Events', '#0D9488')], spoBtn: [lb('spo2', 'SpO₂', '#1C1B1A')],
+      focusOn: !!focus, showAll: () => self.setState({ nf: null }),
+      zReset: () => self.setState({ nz: null }),
+      // drag a box across the chart to zoom; the box is drawn directly so the page doesn't re-render while dragging
+      zDown: e => {
+        if (e.button !== 0 || e.target.closest('button')) return;
+        const w = e.currentTarget, plot = w.querySelector('[data-plot]');
+        if (!plot) return;
+        const pr = plot.getBoundingClientRect(), wr = w.getBoundingClientRect();
+        if (e.clientX < pr.left || e.clientX > pr.right) return;
+        const box = document.createElement('div');
+        box.style.cssText = 'position:absolute;top:0;bottom:0;width:0;z-index:4;pointer-events:none;background:rgba(36,89,198,.12);border:1px solid rgba(36,89,198,.55);border-radius:4px';
+        box.style.left = (e.clientX - wr.left) + 'px';
+        w.appendChild(box);
+        self._drag = { pr: pr, wr: wr, x0: e.clientX, x1: null, box: box };
+        w.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      },
+      zMove: e => {
+        const d = self._drag;
+        if (!d) return;
+        d.x1 = Math.max(d.pr.left, Math.min(d.pr.right, e.clientX));
+        const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
+        d.box.style.left = (lo - d.wr.left) + 'px'; d.box.style.width = (hi - lo) + 'px';
+      },
+      zUp: () => {
+        const d = self._drag;
+        self._drag = null;
+        if (!d) return;
+        d.box.remove();
+        if (d.x1 == null || Math.abs(d.x1 - d.x0) < 6) return;
+        const fr = x => (x - d.pr.left) / d.pr.width, T = nvBase.t1 - nvBase.t0;
+        zoomTo(nvBase.t0 + fr(Math.min(d.x0, d.x1)) * T, nvBase.t0 + fr(Math.max(d.x0, d.x1)) * T);
+      },
       eyebrow: isLatest ? 'LATEST NIGHT' : 'SELECTED NIGHT', date: sn.label + ', ' + sn.yr, sub: sn.nightOf, notLast: sel !== N - 1,
-      prev: () => setSel(sel - 1), prevDis: sel <= 0, prevOp: sel <= 0 ? 0.35 : 1,
-      next: () => setSel(sel + 1), nextDis: sel >= N - 1, nextOp: sel >= N - 1 ? 0.35 : 1,
+      // previous / next night cross into the neighbouring period when needed
+      prev: () => goIso(-1), prevDis: isoAt <= 0, prevOp: isoAt <= 0 ? 0.35 : 1,
+      next: () => goIso(1), nextDis: isoAt >= self._isoList.length - 1, nextOp: isoAt >= self._isoList.length - 1 ? 0.35 : 1,
       last: () => setSel(N - 1),
-      times: sn.nvTimes, stages: sn.det.stages, stats: sn.nvStats,
+      dateVal: sn.iso, dateMin: this._isoList[0], dateMax: this._isoList[this._isoList.length - 1],
+      pickDate: e => {
+        const v = e.target.value, L = self._isoList;
+        if (!v) return;
+        let d = L[0];
+        for (const x of L) { if (x <= v) d = x; else break; }  // that night, or the nearest one before it
+        const m = self._isoMap[d];
+        self.setState({ period: m.k, sel: m.i, off: Math.max(0, m.n - 1 - m.i), hi: -1, hs: -1 });
+      },
+      times: sn.nvTimes, stages: sn.det.stages, totalS: this.dur(sn.asleep),
+      stats: sn.nvStats.map(t => { const m = /^(\S+) ([a-z]+)$/.exec(t.v); return Object.assign({}, t, { n: m ? m[1] : t.v, u: m ? ' · ' + m[2] : '', bd: t.c === '#1C1B1A' ? '#E1DCD3' : t.c }); }),
       r1: this.dash(ps, 2 * Math.PI * 20), r2: this.dash(pd, 2 * Math.PI * 14.5), r3: this.dash(pr, 2 * Math.PI * 9),
       ringAria: sn.staged ? 'Goal rings: total sleep ' + pcs(ps) + ', deep ' + pcs(pd) + ', REM ' + pcs(pr) + ' of goal' : 'Goal ring: total sleep ' + pcs(ps) + ' of goal; no stage data',
       goals: [
         { c: '#3F33A8', l: 'Total sleep', v: this.dur(sn.asleep), p: pcs(ps) + ' of ' + this.gt(gS), tc: tc(ps) },
-        { c: '#F5D04A', l: 'Deep', v: this.dur(sn.deep), p: sn.staged ? pcs(pd) + ' of ' + this.gt(g.deep) : 'no stage data', tc: sn.staged ? tc(pd) : '#5A6170' },
-        { c: '#2E86C9', l: 'REM', v: this.dur(sn.rem), p: sn.staged ? pcs(pr) + ' of ' + this.gt(g.rem) : 'no stage data', tc: sn.staged ? tc(pr) : '#5A6170' }
+        { c: '#F5D04A', l: 'Deep', v: this.dur(sn.deep), p: sn.staged ? pcs(pd) + ' of ' + this.gt(g.deep) : 'no stage data', tc: sn.staged ? tc(pd) : '#6E6A64' },
+        { c: '#2E86C9', l: 'REM', v: this.dur(sn.rem), p: sn.staged ? pcs(pr) + ' of ' + this.gt(g.rem) : 'no stage data', tc: sn.staged ? tc(pr) : '#6E6A64' }
       ]
     });
     const isSched = tab === 'sched';
     return {
-      ready: true, notReady: false, loadMsg: '', coverage: this._coverage, sources: this._sources, title: D.title,
+      full: !st.nightOnly, ready: true, notReady: false, loadMsg: '',
+      calOpen: st.calOpen !== false, calClosed: st.calOpen === false, calOpenS: st.calOpen === false ? 'false' : 'true', calAll: tab === 'all' && st.calOpen !== false,
+      toggleCal: () => self.setState({ calOpen: st.calOpen === false }), coverage: this._coverage, sources: this._sources, title: D.title,
       periods: PER, periodVal: pKey, pickPeriod: pickPeriod, per: per,
       colA: D.colA, colB: D.colB, deltaNote: D.deltaNote, sumLabel: D.sumLabel,
       flags: D.flags, legend: D.legend, hours: D.hours, wk: D.wk, table: D.table, lanes: D.lanes, miniLegend: D.miniLegend, clear: this._clear,

@@ -5,12 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Sleep Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-serif}
-#boot{padding:40px 24px;font:13px 'IBM Plex Mono',monospace;color:#5A6170}
-#views{max-width:1440px;margin:0 auto;padding:16px 24px 0;display:flex;gap:6px;flex-wrap:wrap}
-#views a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #111418;border-radius:4px;font-size:13px;font-weight:600;color:#111418;background:#fff;text-decoration:none}
-#views a[aria-current="page"]{background:#111418;color:#fff}
+/* Oura-style cream theme: warm canvas, white rounded cards, light serif headings, Inter for text */
+body{margin:0;background:#F7F1E8;color:#1C1B1A;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{font-family:Fraunces,Georgia,serif!important;font-weight:300!important;letter-spacing:0!important}
+h1{font-size:40px!important;line-height:1.1!important}
+h2{font-size:24px!important;line-height:1.2!important}
+#boot{padding:40px 24px;font:13px Inter,system-ui,sans-serif;color:#6E6A64}
+#views{max-width:1440px;margin:0 auto;padding:20px 24px 0;display:flex;gap:8px;flex-wrap:wrap}
+#views a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border:1px solid #CCCAC7;border-radius:9999px;font-size:14px;font-weight:500;color:#4A4741;background:#FFFFFF;text-decoration:none}
+#views a:hover{border-color:#4A4741}
+#views a[aria-current="page"]{background:#4A4741;border-color:#4A4741;color:#FFFFFF}
 #views a:focus-visible{outline:2px solid #2459C6;outline-offset:2px}
 #analysis{max-width:1440px;margin:0 auto;padding:28px 24px 48px}
 #timeline,#night,#habits{max-width:1440px;margin:0 auto;padding:28px 24px 48px}
@@ -18,6 +26,7 @@ body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-seri
 </head>
 <body>
 <nav id="views" aria-label="View">
+  <a href="#selected" data-view="selected">Selected night</a>
   <a href="#sleep" data-view="sleep">Sleep report</a>
   <a href="#habits" data-view="habits">Sleep habits</a>
   <a href="#night" data-view="night">Night detail</a>
@@ -42,9 +51,14 @@ body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-seri
   const APNEA_URL = '../data/apnea.json';
   // ask the server every time (a 304 when unchanged), so a rebuilt nights.json shows on a plain reload
   const NO_CACHE = { cache: 'no-cache' };
-  const EV = { onclick: 'click', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onchange: 'change', oninput: 'input' };
+  // bump when the layout or tab scripts change, so browsers load the new copies
+  const BUILD = '2026-12-21g';
+  const EV = { onclick: 'click', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onchange: 'change', oninput: 'input',
+    onpointerdown: 'pointerdown', onpointermove: 'pointermove', onpointerup: 'pointerup', onpointercancel: 'pointercancel', ondblclick: 'dblclick' };
   const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/, HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const root = document.getElementById('root');
+  // #selected shows the Sleep report's night card on its own (same instance, so the picked night is shared)
+  let artInst = null, nightOnly = false;
 
   function lookup(path, scope) {
     if (path === 'true') return true;
@@ -135,6 +149,8 @@ body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-seri
     Component.prototype.dataUrl = () => DATA_URL;
     Component.prototype.apneaUrl = () => APNEA_URL;
     inst = new Component(props);
+    inst.state = Object.assign({}, inst.state, { nightOnly: nightOnly });
+    artInst = inst;
     function render() {
       queued = false;
       const frag = document.createDocumentFragment();
@@ -167,17 +183,19 @@ body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-seri
     if (m.loading) return;
     m.loading = true;
     m.el.innerHTML = '<div id="boot">Loading…</div>';
-    Promise.all([loadData(), new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = m.src; sc.onload = ok; sc.onerror = () => bad(new Error(m.src)); document.head.appendChild(sc); })])
+    Promise.all([loadData(), new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = m.src + '?v=' + BUILD; sc.onload = ok; sc.onerror = () => bad(new Error(m.src)); document.head.appendChild(sc); })])
       .then(([[n, a]]) => { m.inst = window[m.global].mount(m.el, n, a); })
       .catch(e => { m.el.innerHTML = '<div id="boot">Could not load this view: ' + String(e.message || e) + '. Run scripts/build_apnea.py.</div>'; })
       .finally(() => { m.loading = false; });
   }
   function route() {
     const h = location.hash.slice(1);
-    const v = (BREATH[h] || MODS[h]) ? h : 'sleep';
+    const v = (BREATH[h] || MODS[h] || h === 'sleep') ? h : 'selected';
     current = v;
     document.querySelectorAll('#views a').forEach(a => { if (a.dataset.view === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    root.hidden = v !== 'sleep';
+    root.hidden = v !== 'sleep' && v !== 'selected';
+    nightOnly = v === 'selected';
+    if (artInst) artInst.setState({ nightOnly: nightOnly });
     analysis.hidden = !BREATH[v];
     Object.keys(MODS).forEach(k => { MODS[k].el.hidden = k !== v; });
     if (MODS[v]) { showMod(v); return; }
@@ -188,7 +206,7 @@ body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-seri
     Promise.all([
       fetch(APNEA_URL, NO_CACHE).then(r => { if (!r.ok) throw new Error('apnea.json HTTP ' + r.status); return r.json(); }),
       fetch(DATA_URL, NO_CACHE).then(r => r.json()),
-      new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = './breathing.js'; sc.onload = ok; sc.onerror = () => bad(new Error('breathing.js')); document.head.appendChild(sc); })
+      new Promise((ok, bad) => { const sc = document.createElement('script'); sc.src = './breathing.js?v=' + BUILD; sc.onload = ok; sc.onerror = () => bad(new Error('breathing.js')); document.head.appendChild(sc); })
     ]).then(([a, n]) => { views = window.BreathingViews.mount(analysis, a, n); route(); })
       .catch(e => { analysis.innerHTML = '<div id="boot">Could not load breathing data: ' + String(e.message || e) + '. Run scripts/build_apnea.py.</div>'; })
       .finally(() => { loading = false; });
@@ -200,7 +218,7 @@ body{margin:0;background:#F1F2F4;font-family:'IBM Plex Sans',system-ui,sans-seri
   }, 150); });
   route();
 
-  fetch(ARTBOARD)
+  fetch(ARTBOARD, NO_CACHE)
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
     .then(boot)
     .catch(e => { root.innerHTML = '<div id="boot">Could not load the dashboard: ' + String(e.message || e) + '. Serve this folder over HTTP (see README).</div>'; });
